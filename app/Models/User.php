@@ -60,4 +60,12 @@ class User extends Authenticatable
             'created_by'
         );
     }
+
+    public function blogPosts(): HasMany
+    {
+        return $this->hasMany(
+            BlogPost::class,
+            'author_id'
+        );
+    }
 }

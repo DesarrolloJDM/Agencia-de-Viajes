@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminReviewController;
+use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\DestinationController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SupplierController;
@@ -31,6 +32,14 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
     Route::resource('paquetes', TravelPackageController::class)->parameters([
         'paquetes' => 'travelPackage',
     ])->only(['index','create','store','destroy',]);
+
+    // Blog
+    Route::get('/articulos', [BlogPostController::class, 'index'])->name('blog.index');
+    Route::get('/articulos/crear', [BlogPostController::class, 'create'])->name('blog.create');
+    Route::post('/articulos', [BlogPostController::class, 'store'])->name('blog.store');
+    Route::get('/articulos/{post}/editar', [BlogPostController::class, 'edit'])->name('blog.edit');
+    Route::patch('/articulos/{post}', [BlogPostController::class, 'update'])->name('blog.update');
+    Route::delete('/articulos/{post}', [BlogPostController::class, 'destroy'])->name('blog.destroy');
 
     // Suppliers
     Route::resource('proveedores', SupplierController::class)->parameters([
@@ -77,5 +86,9 @@ Route::get('/internationaltravels', function (){
         // Route::get('/admin/paquetes/crear', function(){
         //     return view('admin.packages-add');
         // })->name('packages-add');
+
+Route::get('/admin/blog', function(){
+    return view('admin.blog');
+})->name('blog');
         
         

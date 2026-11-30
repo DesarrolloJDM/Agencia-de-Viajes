@@ -40,7 +40,7 @@
         {{-- Seccion Dashboard Fin --}}
 
         {{-- Seccion Destinos Inicio --}}
-        <li class="nav-item">
+        {{-- <li class="nav-item">
           <a 
             href="{{ route('admin.destinos.index') }}" 
             class="nav-link {{ request()->routeIs('admin.destinos.*') ? 'active' : '' }}"
@@ -50,18 +50,18 @@
               Destinos
             </p>
           </a>
-        </li>
+        </li> --}}
         {{-- Seccion Destinos Fin --}}
 
         {{-- Seccion Paquetes Inicio --}}
-        <li class="nav-item">
+        {{-- <li class="nav-item">
           <a href="{{ route('admin.paquetes.index') }}" class="nav-link">
             <i class="nav-icon bi bi-luggage"></i>
             <p>
               Paquetes
             </p>
           </a>
-        </li>
+        </li> --}}
         {{-- Seccion Paquetes Fin --}}
 
         {{-- Seccion Ofertas Inicio --}}
@@ -74,6 +74,19 @@
           </a>
         </li>
         {{-- Seccion Ofertas Fin --}}
+
+        {{-- Seccion Blog Inicio --}}
+        <li class="nav-item">
+          <a href="{{ route('admin.blog.index') }}" 
+            class="nav-link"
+          >
+            <i class="nav-icon bi bi-book"></i>
+            <p>
+              Blog
+            </p>
+          </a>
+        </li>
+        {{-- Seccion Blog Fin --}}
   
         {{-- Seccion Proveedores Inicio --}}
         <li class="nav-item">
