@@ -17,7 +17,7 @@
                         data-bs-target="#modal-add-review"
                     >
                         <i class="bi bi-person-plus-fill me-1" aria-hidden="true"> </i>
-                        Agregar Reseña
+                        Dejanos una reseña
                     </button>
                 @endguest
             </div>
@@ -27,27 +27,28 @@
                     @forelse ($reviews as $review)
                     <div class="col-xl-3 col-lg-6 col-sm-6">
                         <div class="package-style1 shadow-lg">
-                            {{-- <div class="package-img"> --}}
-                                {{-- src={{ asset('images/paquete-3.png') }} --}}
-                                {{-- <img class="w-100" src={{ asset($review->image_path) }} alt="Package Image"> --}}
-                            {{-- </div> --}}
+                            <div class="package-img">
+                                <img
+                                    src="{{ $review->image_path 
+                                            ? \Illuminate\Support\Facades\Storage::disk('public')->url($review->image_path) 
+                                            : asset('images/paquete-3.png') }}"
+                                    alt="Review Image"
+                                    class="img-size-96"
+                                />
+                            </div>
                             <div class="card border-0 p-2">
                                 <div class="card-title d-flex">
                                     {{-- asset('images/nosotros-1.png') --}}
                                     {{-- <img class="rounded-circle review-profile-img" src={{ asset($review->user_image_path) }} alt="image2"> --}}
                                     <div class="ps-2">
                                         {{-- Juan Sánchez --}}
-                                        <h3 class="package-title">Usuario: {{ $review->username }}</h3>
+                                        <h3 class="package-title">{{ $review->username }}</h3>
                                         {{-- <span>Visitó: Cancún</span><br> --}}
-                                        <span>Nivel de Satisfacción: {{ $review->rate }} Estrella(s)</span>
+                                        <span>Nivel de Satisfacción: {{ $review->rate }} <span>&starf;</span></span>
                                     </div>
                                 </div>
                                 <div class="card-body">
                                     <p class="sec-text">
-                                        {{-- En Viaja Tus Sueños creemos que cada viaje comienza con una ilusión. Por eso, te ayudamos a encontrar
-                                        destinos, paquetes y experiencias que se adapten a tu estilo, presupuesto y forma de viajar.
-                                        Nuestro objetivo es que disfrutes cada etapa del viaje, desde la planeación hasta el regreso a casa,
-                                        con la confianza de tener un equipo que te acompaña en todo momento. --}}
                                         {{ $review->comment }}
                                     </p>
                                 </div>

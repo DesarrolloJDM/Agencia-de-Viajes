@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('last_name')->after('name');
-            $table->string('role')->default('user')->after('password');
+            $table->string('role')->default('admin')->after('password');
             $table->string('status')->default('active')->after('role');
         });
     }

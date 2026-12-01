@@ -1387,6 +1387,11 @@ textarea.is-invalid {
   }
 }
 /*------------------- 3.4. Common -------------------*/
+.img-size-96 {
+  width: 96px;
+  object-fit: cover;
+}
+
 .image-scale-hover {
   overflow: hidden;
 }
@@ -5154,6 +5159,9 @@ Header Customization
 .package-style1 .package-img,
 .package-style3 .package-img {
   overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .package-style1 .package-img img,
 .package-style3 .package-img img {

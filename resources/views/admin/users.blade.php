@@ -57,7 +57,7 @@
                       </tr>
                     </thead>
                     <tbody>
-                      @forelse ($users as $user)
+                      @foreach ($users as $user)
                       <tr>
                         <td>
                           <div class="d-flex align-items-center">
@@ -138,13 +138,7 @@
                         </td>
                       </tr>
                       
-                      @empty
-                      <tr>
-                        <td colspan="6" class="text-center py-4 text-secondary">
-                          No hay usuarios registrados.
-                        </td>
-                      </tr>
-                      @endforelse
+                      @endforeach
 
                     </tbody>
                   </table>

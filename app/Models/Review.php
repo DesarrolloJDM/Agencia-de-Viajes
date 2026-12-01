@@ -13,6 +13,7 @@ use Illuminate\Notifications\Notifiable;
 #[Fillable([
  'username',
  'comment',
+ 'image_path',
  'rate',
  'status'  
 ])]
@@ -32,6 +33,7 @@ class Review extends Model
         return [
             'username' => 'string',
             'comment' => 'string',
+            'image_path' => 'string',
             'rate' => 'string',
             'status' => ReviewStatus::class,
             'created_at' => 'datetime',

@@ -15424,6 +15424,11 @@ html.maximized-card {
   width: 32px;
 }
 
+.img-size-96 {
+  width: 96px;
+  object-fit: cover;
+}
+
 /* ==========================================================================
    AdminLTE Accessibility Styles - WCAG 2.1 AA Compliance
    ========================================================================== */

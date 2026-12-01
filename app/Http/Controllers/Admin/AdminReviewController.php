@@ -54,7 +54,7 @@ class AdminReviewController extends Controller
     // public function getPendingReviews()
     // {
     //     $PendingReviews = UserReviewController::getPendingReviews();
-    //     return view('admin.reviews', compact('PendingReviews'));
+    //     return view('admin.reviews.pending', compact('PendingReviews'));
     // }
 
     // public function getAcceptedReviews()

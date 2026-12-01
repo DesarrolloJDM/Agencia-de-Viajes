@@ -104,6 +104,7 @@
             {{-- Formulario Fin --}}
 
             <p class="mb-1">
+                {{-- <a href="{{ route('reset') }}"> --}}
                 <a href="#">
                     Olvidé mi contraseña
                 </a>

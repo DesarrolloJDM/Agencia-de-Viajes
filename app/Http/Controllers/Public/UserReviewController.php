@@ -33,13 +33,18 @@ class UserReviewController extends Controller
         return Review::query()->latest()->where('status', ReviewStatus::Rejected)->get();
     }
 
-    public function addReview(Request $request)
+    public function addReview(Request $request) 
     {
         $validated = $request->validate([
             'username' => ['nullable', 'string', 'max:100'],
             'comment' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'rate' => ['nullable', 'string', 'max:5'],
         ]);
+
+        $imagePath = null;
+        $imagePath = $request->file('image')->store('users/reviews', 'public');
+        $validated['image_path'] = $imagePath;
 
         Review::create($validated);
 

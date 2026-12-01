@@ -1,14 +1,25 @@
-<div class="col-md-6">
-    <div class="card card-secondary card-outline mb-4">
-        <form method="POST" action="{{ route('admin.change.status.review', $review->id) }}" >
+<div class="d-flex flex-column col-lx-6 col-sm-3 col-md-4">
+    <div class="card card-secondary card-outline mb-4 flex-fill">
+        {{-- <form method="POST" action="{{ route('admin.change.status.review', $review->id) }}" >
             @csrf
-            @method('PUT')
+            @method('PUT') --}}
             <div class="card-header">
                 <div class="card-title">
-                    Reseña
+                    <span class="badge text-bg-success">Reseña Aprobada</span>
                 </div>
             </div>
             <div class="card-body">
+
+                <div class="form-floating mb-3">
+                    <img
+                        src="{{ $review->image_path 
+                                ? \Illuminate\Support\Facades\Storage::disk('public')->url($review->image_path) 
+                                : asset('images/admin/logo.png') }}"
+                        alt="Review Image"
+                        class="img-size-96 justify-content-center align-items-center"
+                    />
+                </div>
+
                 <div class="form-floating mb-3">
                     <input
                         type="text"
@@ -47,10 +58,10 @@
                     </label>
                 </div>
             </div>
-            <div class="card-footer">
+            {{-- <div class="card-footer">
                 <button type="submit" class="btn btn-success" name="status" value="accepted">Aprobar</button>
                 <button type="submit" class="btn btn-danger" name="status" value="rejected">Rechazar</button>
-            </div>
-        </form>
+            </div> --}}
+        {{-- </form> --}}
     </div>
 </div>

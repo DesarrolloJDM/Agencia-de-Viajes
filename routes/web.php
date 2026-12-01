@@ -20,6 +20,10 @@ Route::get('/', function () {
 Route::get('/login', [LoginController::class, 'create'])->name('login');
 Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+Route::put('/login/{email}', [LoginController::class, 'update'])->name('login.update');
+// Route::get('/reset', function() {
+//     return view('auth.reset-password');
+// })->name('reset');
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
     Route::view('/dashboard', 'admin.dashboard')->name('dashboard');

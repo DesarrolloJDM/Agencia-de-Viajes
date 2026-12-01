@@ -26,7 +26,7 @@ class UserController extends Controller
             fn ($query) => $query->whereKey($actor->getKey())
         )->latest()->paginate(5);
 
-        return view('admin.users', compact('users'));
+        return view('admin.users', compact('users')); 
     }
 
     public function store(Request $request): RedirectResponse
@@ -39,7 +39,7 @@ class UserController extends Controller
 
     public function edit(string $id)
     {
-        //
+        
     }
 
     public function update(Request $request, User $user): RedirectResponse
@@ -164,11 +164,5 @@ class UserController extends Controller
         if($newAvatar !== null && $previousAvatar){
             Storage::disk('public')->delete($previousAvatar);
         }
-
-
-
-
-
-
     }
 }

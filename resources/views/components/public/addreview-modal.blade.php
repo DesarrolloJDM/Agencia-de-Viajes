@@ -10,11 +10,12 @@
           <form
             method="POST"
             action="{{ route('addreview') }}"
+            enctype="multipart/form-data"
           >
             @csrf
             @method('POST')
             <div class="modal-header">
-              <h5 class="modal-title" id="add-review-label">Agregrar Reseña</h5>
+              <h5 class="modal-title" id="add-review-label">Dejanos tu reseña</h5>
               <button type="" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -46,6 +47,20 @@
                             required
                         />
                     </div>
+
+                    <div class="mb-1">
+                        <label for="user-image" class="form-label"> 
+                            Agregar imagen
+                        </label>
+                        <input 
+                            type="file" 
+                            class="form-control" 
+                            name="image" 
+                            accept=".jpg,.jpeg,.png,.webp"
+                            required
+                        />
+                    </div>
+
                     <div class="mb-1">
                         <label for="rate" class="form-label"> 
                             Calificación

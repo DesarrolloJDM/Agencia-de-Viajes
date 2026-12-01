@@ -3,7 +3,7 @@
         <div class="row align-items-center">
             <div class="col-lg-6">
                 <div class="image-box1">
-                    <img class="img1" src="{{ asset('images/nosotros-1.png') }}" alt="image1">
+                    <img class="img1" src="{{ asset('images/mainpic.jpeg') }}" alt="image1">
                     <img class="img2" src="{{ asset('images/nosotros-2.png') }}" alt="image2">
                     <div class="media-box1">
                         <span class="media-info">7 Años</span>

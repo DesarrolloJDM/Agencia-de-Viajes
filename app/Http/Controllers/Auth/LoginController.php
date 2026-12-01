@@ -75,4 +75,15 @@ class LoginController extends Controller
         return redirect()->route('login');
 
     }
+
+    public function update(Request $request, string $id)
+    {
+        $validated = $request->validate([
+            'email' => ['nullable', 'string', 'max:100'],
+            'password' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        User::where('email', $validated->email)->update(['password' => $validated->password]);
+        return redirect()->route('login');
+    }
 }
