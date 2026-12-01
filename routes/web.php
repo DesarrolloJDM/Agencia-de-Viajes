@@ -24,15 +24,6 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
     Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
 
-    // Destination
-    Route::resource('destinos', DestinationController::class)->parameters([
-        'destinos' => 'destination',
-    ])->only(['index', 'create', 'store']);
-
-    Route::resource('paquetes', TravelPackageController::class)->parameters([
-        'paquetes' => 'travelPackage',
-    ])->only(['index','create','store','destroy',]);
-
     // Blog
     Route::get('/articulos', [BlogPostController::class, 'index'])->name('blog.index');
     Route::get('/articulos/crear', [BlogPostController::class, 'create'])->name('blog.create');
@@ -59,6 +50,17 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
 
     Route::get('/reseñas', [AdminReviewController::class, 'index'])->name('reviews');
     Route::put('/reseñas/{id}', [AdminReviewController::class, 'changeStatus'])->name('change.status.review');
+
+    // =============== ELIMINAR INICIO =============== //
+    // Destination
+    Route::resource('destinos', DestinationController::class)->parameters([
+        'destinos' => 'destination',
+    ])->only(['index', 'create', 'store']);
+
+    Route::resource('paquetes', TravelPackageController::class)->parameters([
+        'paquetes' => 'travelPackage',
+    ])->only(['index','create','store','destroy',]);
+    // =============== ELIMINAR FIN =============== //
 });
 
 
@@ -86,9 +88,5 @@ Route::get('/internationaltravels', function (){
         // Route::get('/admin/paquetes/crear', function(){
         //     return view('admin.packages-add');
         // })->name('packages-add');
-
-Route::get('/admin/blog', function(){
-    return view('admin.blog');
-})->name('blog');
         
         

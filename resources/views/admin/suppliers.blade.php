@@ -34,7 +34,7 @@
                                         data-bs-toggle="modal"
                                         data-bs-target="#modal-add-supplier"
                                     >
-                                        <i class="bi bi-plus me-1" aria-hidden="true"> </i>
+                                        <i class="bi bi-plus me-1" aria-hidden="true"></i>
                                         Añadir Proveedor
                                     </button>
                                 </div>
@@ -83,37 +83,33 @@
                                                 @endif    
                                             </td>
                                             <td>
-                                                {{ $supplier->created_at->format('d/m/Y') }}                                          
+                                                {{ $supplier->created_at?->format('d/m/Y') ?? '-' }}                                          
                                             </td>
                                             <td>
-                                                @if ($supplier->is_active)
-                                                    <span class="badge text-bg-success">
-                                                        Activo            
-                                                    </span>
-                                                @else
-                                                    <span class="badge text-bg-secondary">
-                                                        Inactivo            
-                                                    </span>
-                                                @endif
+                                                <span class="badge {{ $supplier->is_active ? 'text-bg-success' : 'text-bg-secondary' }}">
+                                                    {{ $supplier->is_active ? 'Activo' : 'Inactivo' }}
+                                                </span>
                                             </td>
                                             <td class="text-end">
                                                 <div class="btn-group btn-group-sm">
                                                     <button
                                                         type="button"
                                                         class="btn btn-outline-secondary"
-                                                        aria-label="#"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#modal-edit-supplier-{{ $supplier->id }}"
+                                                        aria-label="Editar {{ $supplier->name }}"
                                                     >
-                                                        <i class="bi bi-pencil" aria-hidden="true"> </i>
+                                                        <i class="bi bi-pencil" aria-hidden="true"></i>
                                                     </button>
                                                     
                                                     <button
                                                         type="button"
                                                         class="btn btn-outline-danger"
                                                         data-bs-toggle="modal"
-                                                        data-bs-target="#modal-delete"
-                                                        aria-label="#"
+                                                        data-bs-target="#modal-delete-supplier-{{ $supplier->id }}"
+                                                        aria-label="Eliminar {{ $supplier->name }}"
                                                     >
-                                                        <i class="bi bi-trash" aria-hidden="true"> </i>
+                                                        <i class="bi bi-trash" aria-hidden="true"></i>
                                                     </button>
                                                 </div>
                                             </td>
@@ -132,8 +128,22 @@
                     {{-- Fin Tabla Body --}}
 
                     {{-- Inicio Tabla Footer --}}
-                    <div class="card-footer clearfix">
-                        {{ $suppliers->links() }}
+                    <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <div class="small text-body-secondary">
+                            @if ($suppliers->count() > 0)
+                                Mostrando del {{ $suppliers->firstItem() }}
+                                al {{ $suppliers->lastItem() }}
+                                de {{ $suppliers->total() }} 
+                                @if ($suppliers->count() === 1)
+                                    proveedor
+                                @else
+                                    proveedores
+                                @endif
+                            @else
+                                No hay proveedores en esta página.
+                            @endif
+                        </div>
+                        {{ $suppliers->onEachSide(1)->links('components.admin.pagination') }}
                     </div>
                     {{-- FIn Tabla Footer --}}
                 </div>
@@ -143,44 +153,23 @@
 
         <x-admin.addsupplier-modal />
 
+        @foreach ($suppliers as $supplier)
+            <x-admin.addsupplier-modal 
+                :supplier="$supplier" 
+            />
+
+            <x-admin.delete-modal
+                title="Proveedor"
+                :modal-id="'modal-delete-supplier-' . $supplier->id"
+                :item-name="$supplier->name"
+                :delete-action="route('admin.proveedores.destroy', $supplier)"
+            />
+        @endforeach
+
     </div>
 </div>
 {{-- Fin App Content --}}
        
 </main>
 
-@if ($errors->supplier->any())
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const modalElement = document.getElementById(
-                'modal-add-supplier'
-            );
-
-            bootstrap.Modal
-                .getOrCreateInstance(modalElement)
-                .show();
-        });
-    </script>
-@endif
 @endsection
-
-{{-- 
-
-Formulario
-- name
-- website
-- phone
-- email
-- is_active
-- created_by
-
-Tabla
-- Nombre
-- Página Web
-- Teléfono 
-- E-mail
-- Estatus
-- Creado por
-- Acciones
-
---}}

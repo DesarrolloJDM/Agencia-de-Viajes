@@ -1,20 +1,43 @@
+@props([
+    'supplier' => null
+])
+
+@php
+    $editing = $supplier !== null;
+    $modalId = $editing ? 'modal-edit-supplier-' . $supplier->id : 'modal-add-supplier';
+    $bag = $editing ? 'supplier-edit-' . $supplier->id : 'supplier';
+    $modalErrors = $errors->getBag($bag);
+
+    $value = function ($field, $default = '') use ($modalErrors) {
+        $input = $modalErrors->any() ? old($field, $default) : $default;
+        return is_scalar($input) ? (string) $input : '';
+    };
+
+    $status = $value('is_active', $editing ? (int) $supplier->is_active : 1);
+@endphp
+
 <div
     class="modal fade"
-    id="modal-add-supplier"
+    id="{{ $modalId }}"
     tabindex="-1"
-    aria-labelledby="modal-add-supplier-label"
+    aria-labelledby="{{ $modalId }}-label"
     aria-hidden="true"
 >
     <div class="modal-dialog">
         <div class="modal-content">
             <form
                 method="POST"
-                action="{{ route('admin.proveedores.store') }}"
+                action="{{ $editing ? route('admin.proveedores.update', $supplier) : route('admin.proveedores.store') }}"
             >
                 @csrf
+
+                @if ($editing)
+                    @method('PATCH')
+                @endif
+
                 <div class="modal-header">
-                    <h5 class="modal-title" id="modal-add-supplier-label">
-                        Nuevo Proveedor
+                    <h5 class="modal-title" id="{{ $modalId }}-label">
+                        {{ $editing ? 'Editar proveedor' : 'Añadir proveedor' }}
                     </h5>
                     <button
                         type="button"
@@ -25,85 +48,56 @@
                 </div>
                     
                 <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="supplier-name" class="form-label"> 
-                            Nombre 
-                        </label>
-                        <input
-                            type="text"
-                            id="supplier-name"
-                            name="name"
-                            value="{{ old('name') }}"
-                            class="form-control @error('name', 'supplier') is-invalid @enderror"
-                            placeholder="e.j. Mega Travel"
-                            required
-                        />
-                        
-                        @error('name', 'supplier')
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
-                    <div class="mb-3">
-                        <label for="supplier-website" class="form-label"> 
-                            Página Web 
-                        </label>
-                        <input
-                            type="url"
-                            id="supplier-website"
-                            name="website"
-                            value="{{ old('website') }}"
-                            class="form-control @error('website', 'supplier') is-invalid @enderror"
-                            placeholder="e.j. https://pagina.com"
-                        />
+                    @if ($modalErrors->any())
+                        <div class="alert alert-danger" role="alert">
+                            <ul class="mb-0 ps-3">
+                                @foreach ($modalErrors->all() as $message)
+                                    <li>{{ $message }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
 
-                        @error('website', 'supplier')
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
-                    <div class="mb-3">
-                        <label for="supplier-phone" class="form-label"> 
-                            Teléfono
-                        </label>
-                        <input
-                            type="tel"
-                            id="supplier-phone"
-                            name="phone"
-                            value="{{ old('phone') }}"
-                            class="form-control @error('phone', 'supplier') is-invalid @enderror"
-                            placeholder="e.j. (656) 123-4567"
-                        />
+                    @foreach([
+                        'name' => ['Nombre', 'text', 255],
+                        'website' => ['Página web', 'url', 255],
+                        'phone' => ['Teléfono', 'tel', 30],
+                        'email' => ['Correo electrónico', 'email', 255],
+                    ] as $field => [$label, $type, $max])
+                        <div class="mb-3">
+                            <label for="{{ $modalId }}-{{ $field }}" class="form-label">
+                                {{ $label }}
+                            </label>
 
-                        @error('phone', 'supplier')
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
-                    <div class="mb-3">
-                        <label for="supplier-email" class="form-label"> 
-                            Email
-                        </label>
-                        <input
-                            type="email"
-                            id="supplier-email"
-                            name="email"
-                            value="{{ old('email') }}"
-                            class="form-control @error('email', 'supplier') is-invalid @enderror"
-                            placeholder="usuario@correo.com"
-                        />
+                            <input
+                                type="{{ $type }}"
+                                class="form-control {{ $modalErrors->has($field) ? 'is-invalid' : '' }}"
+                                id="{{ $modalId }}-{{ $field }}"
+                                name="{{ $field }}"
+                                value="{{ $value($field, $supplier?->getAttribute($field) ?? '') }}"
+                                maxlength="{{ $max }}"
+                                @required($field === 'name')
+                            />
+                        </div>
+                    @endforeach
 
-                        @error('email', 'supplier')
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
+                    <label for="{{ $modalId }}-status" class="form-label">
+                        Estado
+                    </label>
+
+                    <select
+                        class="form-select {{ $modalErrors->has('is_active') ? 'is-invalid' : '' }}"
+                        id="{{ $modalId }}-status"
+                        name="is_active"
+                        required
+                    >
+                        <option value="1" @selected($status === '1')>Activo</option>
+                        <option value="0" @selected($status === '0')>Inactivo</option>
+                    </select>
+
                 </div>
-                
+            
+            
                 <div class="modal-footer">
                     <button 
                         type="button" 
@@ -112,14 +106,25 @@
                     >
                         Cancelar
                     </button>
+
                     <button 
                         type="submit" 
                         class="btn btn-primary"
                     >
-                        Agregar Proveedor
+                        {{ $editing ? 'Guardar cambios' : 'Añadir proveedor' }}
                     </button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+@if ($modalErrors->any())
+    @push('scripts')
+        <script>
+            window.addEventListener('load', () => {
+                document.querySelector('[data-bs-target="#{{ $modalId }}"]')?.click();
+            });
+        </script>
+    @endpush
+@endif

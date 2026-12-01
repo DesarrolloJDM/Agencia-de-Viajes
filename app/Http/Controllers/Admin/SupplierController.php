@@ -4,17 +4,15 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Supplier;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class SupplierController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(): View
     {
-        $suppliers = Supplier::query()->with('creator:id,name,last_name')->latest()->paginate(10);
+        $suppliers = Supplier::query()->with('creator:id,name,last_name')->latest()->paginate(5);
 
         return view(
             'admin.suppliers',
@@ -22,9 +20,6 @@ class SupplierController extends Controller
         );
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         //
@@ -33,42 +28,16 @@ class SupplierController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validateWithBag('supplier',[
-            'name' => [
-                'required',
-                'string',
-                'max:150',
-                'unique:suppliers,name',
-            ],
-            'website' => [
-                'nullable',
-                'url:http,https',
-                'max:255',
-            ],
-            'phone' => [
-                'nullable',
-                'string',
-                'max:30',
-            ],
-            'email' => [
-                'nullable',
-                'email',
-                'max:255',
-            ],
-        ]);
+       $data = $this->validateSupplier($request, 'supplier');
 
-        Supplier::create([
-            ...$validated,
-            'created_by' => $request->user()->id,
-            'is_active' => true,
-        ]);
+       $supplier = new Supplier();
+       $supplier->fill($data);
+       $supplier->created_by = $request->user()->id;
+       $supplier->save();
 
-        return back()->with(
-            'success',
-            'El proveedor se agregó correctamente.'
-        );
+       return to_route('admin.proveedores.index')->with('success', 'Proveedor añadido correctamente');
     }
 
     /**
@@ -87,19 +56,47 @@ class SupplierController extends Controller
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Supplier $supplier)
+    public function update(Request $request, Supplier $supplier): RedirectResponse
     {
-        //
+        $data = $this->validateSupplier(
+            $request,
+            'supplier-edit-'.$supplier->getKey()
+        );
+
+        $supplier->update($data);
+
+        return to_route('admin.proveedores.index')->with('success', 'Proveedor actualizado correctamente');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Supplier $supplier)
     {
-        //
+        $supplier->delete();
+
+        return to_route('admin.proveedores.index')->with('success', 'Proveedor eliminado correctamente');
+    }
+
+    private function validateSupplier(Request $request, string $bag): array
+    {
+        return $request->validateWithBag($bag, [
+            'name' => ['required', 'string', 'max:255'],
+            'website' => ['nullable', 'string', 'url:http,https', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:30'],
+            'email' => ['nullable', 'string', 'email', 'max:255'],
+            'is_active' => ['required', 'boolean'],
+        ], [
+            'name.required' => 'Escribe el nombre del proveedor.',
+            'string' => 'El campo :attribute debe ser texto.',
+            'max.string' => 'El campo :attribute no debe superar los :max caracteres.',
+            'website.url' => 'Escribe una URL válida que comience con http:// o https://.',
+            'email.email' => 'Escribe un correo electrónico válido.',
+            'is_active.required' => 'Selecciona el estado del proveedor.',
+            'is_active.boolean' => 'Selecciona un estado válido.',
+        ], [
+            'name' => 'nombre',
+            'website' => 'página web',
+            'phone' => 'teléfono',
+            'email' => 'correo electrónico',
+            'is_active' => 'estado',
+        ]);
     }
 }
