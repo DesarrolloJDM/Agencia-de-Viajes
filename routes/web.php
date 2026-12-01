@@ -49,7 +49,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
     // Users
     Route::resource('usuarios', UserController::class)->parameters([
         'usuarios' => 'user',
-    ])->names('users');
+    ])->names('users')->only(['index', 'store', 'update', 'destroy']);
 
     // Settings
     Route::get('/configuracion', [SettingController::class, 'index'])->name('settings.index');

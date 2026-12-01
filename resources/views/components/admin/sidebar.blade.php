@@ -77,8 +77,9 @@
 
         {{-- Seccion Blog Inicio --}}
         <li class="nav-item">
-          <a href="{{ route('admin.blog.index') }}" 
-            class="nav-link"
+          <a 
+            href="{{ route('admin.blog.index') }}" 
+            class="nav-link {{ request()->routeIs('admin.blog.*') ? 'active' : '' }}"
           >
             <i class="nav-icon bi bi-book"></i>
             <p>

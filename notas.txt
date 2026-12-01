@@ -5,3 +5,6 @@ Internacionales
 Nacionales
 
 - Promos, imagenes, videos
+
+
+tamaño recomendado imagen de perfil 160x160px

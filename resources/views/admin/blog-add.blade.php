@@ -62,9 +62,7 @@
                             rows="3"
                             maxlength="500"
                             placeholder="Resumen corto del artículo..."
-                        >
-                            {{ old('excerpt', $post->excerpt ?? '') }}
-                        </textarea>
+                        >{{ old('excerpt', $post->excerpt ?? '') }}</textarea>
 
                         <x-admin.alerta-input name="excerpt" />
                     </div>
@@ -182,9 +180,7 @@
                             maxlength="160"
                             rows="3"
                             class="form-control @error('seo_description') is-invalid @enderror"
-                        >
-                            {{ old('seo_description', $post->seo_description ?? '') }}
-                        </textarea>
+                        >{{ old('seo_description', $post->seo_description ?? '') }}</textarea>
 
                         <x-admin.alerta-input name="seo_description" />
                     </div>

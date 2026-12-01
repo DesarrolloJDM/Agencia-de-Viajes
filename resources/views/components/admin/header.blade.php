@@ -71,20 +71,27 @@
       {{-- Inicio Fin --}}
 
       {{-- Incio Usuario --}}
-      <li class="nav-item dropdown user-menu">
-        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-          <img
-            src="{{ asset('images/admin/usuario.png') }}"
-            class="user-image rounded-circle shadow"
-            alt="Imagen Usuario"
-          />
-          <span class="d-none d-md-inline text-capitalize">
-            @auth
-              {{ auth()->user()->full_name }}
-            @endauth
-          </span>
-        </a>
-      </li>
+      @auth()
+        @php($headerUser = auth()->user())
+        <li class="nav-item dropdown user-menu">
+          <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+            <img
+              src="{{ 
+                $headerUser->avatar_path
+                ? \Illuminate\Support\Facades\Storage::disk('public')->url($headerUser->avatar_path)
+                : asset('images/admin/usuario.png') 
+              }}"
+              class="user-image rounded-circle shadow"
+              alt="Foto de perfil"
+            />
+            <span class="d-none d-md-inline text-capitalize">
+            
+                {{ $headerUser->full_name }}
+            
+            </span>
+          </a>
+        </li>        
+      @endauth
       {{-- Fin Usuario --}}
 
 

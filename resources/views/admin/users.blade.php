@@ -25,15 +25,17 @@
                   </div>
                   <div class="col-12 col-md-8">
                     <div class="d-flex flex-wrap justify-content-md-end gap-2">
-                      <button
-                        type="button"
-                        class="btn btn-sm btn-primary"
-                        data-bs-toggle="modal"
-                        data-bs-target="#modal-add-user"
-                      >
-                        <i class="bi bi-person-plus-fill me-1" aria-hidden="true"> </i>
-                        Nuevo Usuario
-                      </button>
+                      @can('create', \App\Models\User::class)
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-primary"
+                          data-bs-toggle="modal"
+                          data-bs-target="#modal-add-user"
+                        >
+                          <i class="bi bi-person-plus-fill me-1" aria-hidden="true"> </i>
+                          Nuevo Usuario
+                        </button>
+                      @endcan
                     </div>
                   </div>
                 </div>
@@ -60,8 +62,10 @@
                         <td>
                           <div class="d-flex align-items-center">
                             <img
-                              src="{{ asset('images/admin/usuario.png') }}"
-                              alt=""
+                              src="{{ $user->avatar_path 
+                                ? \Illuminate\Support\Facades\Storage::disk('public')->url($user->avatar_path) 
+                                : asset('images/admin/usuario.png') }}"
+                              alt="Imagen usuario"
                               class="img-size-32 rounded-circle me-2"
                             />
                             <span class="fw-medium text-capitalize">
@@ -107,22 +111,29 @@
                         </td>
                         <td class="text-end">
                           <div class="btn-group btn-group-sm">
-                            <button
-                              type="button"
-                              class="btn btn-outline-secondary"
-                              aria-label="Edit Alexander Pierce"
-                            >
-                              <i class="bi bi-pencil" aria-hidden="true"> </i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-outline-danger"
-                              data-bs-toggle="modal"
-                              data-bs-target="#modal-delete-user"
-                              aria-label="Delete Alexander Pierce"
-                            >
-                              <i class="bi bi-trash" aria-hidden="true"> </i>
-                            </button>
+                            @can('update', $user)
+                              <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modal-edit-user-{{ $user->id }}"
+                                aria-label="Editar {{ $user->full_name }}"
+                              >
+                                <i class="bi bi-pencil" aria-hidden="true"> </i>
+                              </button>
+                            @endcan
+
+                            @can('delete', $user)
+                              <button
+                                type="button"
+                                class="btn btn-outline-danger"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modal-delete-user-{{ $user->id }}"
+                                aria-label="Eliminar {{ $user->full_name }}"
+                              >
+                                <i class="bi bi-trash" aria-hidden="true"> </i>
+                              </button>
+                            @endcan
                           </div>
                         </td>
                       </tr>
@@ -142,35 +153,51 @@
               {{-- Fin Tabla Body --}}
 
               {{-- Inicio Tabla Footer --}}
-              <div class="card-footer clearfix">
-                <div class="float-start pt-1 fs-7 text-body-secondary">
-                  Mostrando 1 de 3 de 6 usuarios
-                </div>
-                <ul class="pagination pagination-sm m-0 float-end">
-                  <li class="page-item disabled">
-                    <a class="page-link" href="#" aria-label="Previous"> &laquo; </a>
-                  </li>
-                  <li class="page-item active">
-                    <a class="page-link" href="#">1</a>
-                  </li>
-                  <li class="page-item">
-                    <a class="page-link" href="#">2</a>
-                  </li>
-                  <li class="page-item">
-                    <a class="page-link" href="#" aria-label="Next"> &raquo; </a>
-                  </li>
-                </ul>
+              <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <div class="small text-body-secondary">
+                      @if ($users->count() > 0)
+                          Mostrando del {{ $users->firstItem() }}
+                          al {{ $users->lastItem() }}
+                          de {{ $users->total() }} 
+                          @if ($users->count() === 1)
+                            usuario
+                          @else
+                            usuarios
+                          @endif
+                      @else
+                          No hay usuarios en esta página.
+                      @endif
+                  </div>
+                  {{ $users->onEachSide(1)->links('components.admin.pagination') }}
               </div>
-              {{-- Fin Tabla Footer --}}
+              {{-- FIn Tabla Footer --}}
             </div>
             {{-- Fin Tabla --}}
           </div>
         </div>
         {{-- Fin Widget --}}
 
-        <x-admin.adduser-modal />
+        
+        @can('create', \App\Models\User::class)
+          <x-admin.adduser-modal />
+        @endcan
 
-        <x-admin.deleteuser-modal />    
+        @foreach ($users as $user)
+          @can('update', $user)
+            <x-admin.adduser-modal 
+              :account="$user" 
+            />
+          @endcan
+
+          @can('delete', $user)
+            <x-admin.delete-modal
+              title="Usuario"
+              :modal-id="'modal-delete-user-' . $user->id"
+              :item-name="$user->full_name"
+              :delete-action="route('admin.users.destroy', $user)"
+            />
+          @endcan
+        @endforeach
         
       </div>
       {{-- Fin Contenedor --}}

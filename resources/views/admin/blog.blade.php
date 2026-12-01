@@ -125,7 +125,12 @@
                             @if ($posts->count() > 0)
                                 Mostrando del {{ $posts->firstItem() }}
                                 al {{ $posts->lastItem() }}
-                                de {{ $posts->total() }} artículos
+                                de {{ $posts->total() }}
+                                @if ($posts->count() === 1)
+                                    artículo
+                                @else
+                                    artículos
+                            @endif
                             @else
                                 No hay artículos en esta página.
                             @endif
