@@ -3,7 +3,9 @@
 @section('main')
   <main class="app-main">
     
-    <x-admin.title title="Dashboard" />
+    <x-admin.title 
+      title="Dashboard" 
+    />
 
     {{-- Inicio App Content --}}
     <div class="app-content">
@@ -16,7 +18,9 @@
           <div class="col-lg-3 col-6">
             <div class="small-box text-bg-primary">
               <div class="inner">
-                <h3>150</h3>
+                <h3>
+                  {{ $totalPublishedOffers }}
+                </h3>
                 <p>Ofertas Publicadas</p>
               </div>
               <svg
@@ -31,7 +35,7 @@
                 ></path>
               </svg>
               <a
-                href="#"
+                href="{{ route('admin.ofertas.index', ['estado' => 'publicadas']) }}"
                 class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
               >
                 Ver 
@@ -45,7 +49,9 @@
           <div class="col-lg-3 col-6">
             <div class="small-box text-bg-success">
               <div class="inner">
-                <h3>53</h3>
+                <h3>
+                  {{ $totalExpiringOffers }}
+                </h3>
                 <p>Ofertas Próximas a Vencer</p>
               </div>
               <svg
@@ -60,7 +66,7 @@
                 ></path>
               </svg>
               <a
-                href="#"
+                href="{{ route('admin.ofertas.index', ['estado' => 'por-vencer']) }}"
                 class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
               >
                 Ver 
@@ -74,7 +80,9 @@
           <div class="col-lg-3 col-6">
             <div class="small-box text-bg-danger">
               <div class="inner">
-                <h3>65</h3>
+                <h3>
+                  {{ $totalReviews }}
+                </h3>
                 <p>Reseñas</p>
               </div>
               <svg
@@ -103,24 +111,23 @@
           <div class="col-lg-3 col-6">
             <div class="small-box text-bg-warning">
               <div class="inner">
-                <h3>20</h3>
-                <p>Destinos</p>
+                <h3>
+                  {{ $totalPosts }}
+                </h3>
+                <p>Entradas de Blog</p>
               </div>
-              <svg
+              <svg 
                 class="small-box-icon"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
+                fill="currentColor" 
+                xmlns="http://www.w3.org/2000/svg" 
+                viewBox="0 0 24 24" 
               >
-                <path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
-                ></path>
                 <path 
-                  d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
-                ></path>
+                  d="M11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.25a.75.75 0 0 0 1 .707A8.237 8.237 0 0 1 6 18.75c1.995 0 3.823.707 5.25 1.886V4.533ZM12.75 20.636A8.214 8.214 0 0 1 18 18.75c.966 0 1.89.166 2.75.47a.75.75 0 0 0 1-.708V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533v16.103Z" 
+                />
               </svg>
               <a
-                href="{{ route('admin.destinos.index') }}"
+                href="{{ route('admin.blog.index') }}"
                 class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
               >
                 Ver 

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\BlogPostController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DestinationController;
 use App\Http\Controllers\Admin\OfferController;
 use App\Http\Controllers\Admin\SettingController;
@@ -27,7 +28,9 @@ Route::put('/login/{email}', [LoginController::class, 'update'])->name('login.up
 // })->name('reset');
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
+    // Dashboard
     Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Ofertas
     Route::get('ofertas/crear', [OfferController::class, 'create'])->name('ofertas.create');
