@@ -10,6 +10,7 @@
     <div class="app-content">
       {{-- Inicio Contenedor --}}
       <div class="container-fluid">
+        <x-admin.alerta />
         {{-- Inicio Widget --}}
         <div class="row">
           <div class="col-12">

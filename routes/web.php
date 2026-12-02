@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\DestinationController;
+use App\Http\Controllers\Admin\OfferController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\TravelPackageController;
@@ -27,6 +28,14 @@ Route::put('/login/{email}', [LoginController::class, 'update'])->name('login.up
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
     Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+
+    // Ofertas
+    Route::get('ofertas/crear', [OfferController::class, 'create'])->name('ofertas.create');
+    Route::get('ofertas/{offer}/editar', [OfferController::class, 'edit'])->name('ofertas.edit');
+    Route::get('ofertas/{offer}/imagen', [OfferController::class, 'image'])->name('ofertas.image');
+    Route::resource('ofertas', OfferController::class)->parameters([
+        'ofertas' => 'offer'
+    ])->only(['index', 'store', 'update', 'destroy']);
 
     // Blog
     Route::get('/articulos', [BlogPostController::class, 'index'])->name('blog.index');

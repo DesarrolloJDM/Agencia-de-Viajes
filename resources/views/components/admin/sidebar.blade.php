@@ -66,7 +66,10 @@
 
         {{-- Seccion Ofertas Inicio --}}
         <li class="nav-item">
-          <a href="#" class="nav-link">
+          <a 
+            href="{{ route('admin.ofertas.index') }}" 
+            class="nav-link {{ request()->routeIs('admin.ofertas.*') ? 'active' : '' }}"
+          >
             <i class="nav-icon bi bi-tags-fill"></i>
             <p>
               Ofertas

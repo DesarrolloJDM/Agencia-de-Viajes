@@ -60,6 +60,13 @@ return [
             'report' => false,
         ],
 
+        'offer_images' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/offers'),
+            'visibility' => 'private',
+            'throw' => false,
+        ],
+
     ],
 
     /*
