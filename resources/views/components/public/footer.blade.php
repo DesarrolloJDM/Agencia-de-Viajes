@@ -1,3 +1,15 @@
+@php
+    $logoPath = $siteSettings?->logo_path;
+
+    $logoUrl = $logoPath
+        ? \Illuminate\Support\Facades\Storage::disk('public')->url($logoPath)
+        : asset('images/logo.png');
+
+    $email = $siteSettings?->email;
+    $phone = $siteSettings?->phone;
+    $phoneHref = preg_replace('/[^\d+]/', '', (string) $phone);
+@endphp
+
 <footer 
     class="footer-wrapper footer-layout1" 
     data-bg-src="{{ asset('images/footer-bg.jpg') }}"
@@ -10,10 +22,8 @@
                         <div class="vs-widget-about">
                             <div class="footer-logo">
                                 <a href="{{ route('home') }}">
-                                    <img 
-                                        src="{{ asset('images/logo.png') }}" 
-                                        alt="Logo" 
-                                        class="logo" 
+                                    <x-public.logo 
+                                        :logo-url="$logoUrl"
                                     />
                                 </a>
                             </div>
@@ -24,15 +34,28 @@
                                 tu estilo, presupuesto y forma de viajar.
                             </p>
                             <div class="social-style1">
-                                <a href="#" target="_blank">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-                                <a href="#" target="_blank">
-                                    <i class="fab fa-instagram"></i>
-                                </a>
-                                <a href="#" target="_blank">
-                                    <i class="fab fab fa-whatsapp"></i>
-                                </a>
+                                @php
+                                    $socialLinks = [
+                                        'Facebook'  => [$siteSettings?->facebook_url, 'facebook'],
+                                        'Instagram' => [$siteSettings?->instagram_url, 'instagram'],
+                                        'WhatsApp'  => [$siteSettings?->whatsapp_url, 'whatsapp'],
+                                        'TikTok'    => [$siteSettings?->tiktok_url, 'tiktok'],
+                                    ];
+                                @endphp
+
+                                @foreach ($socialLinks as $label => [$url, $icon])
+                                    @php($url = trim((string) $url))
+                                    @continue(! preg_match('~^https?://~i', $url))
+
+                                    <a 
+                                        href="{{ $url }}" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        aria-label="{{ $label }}"
+                                    >
+                                        <x-dynamic-component :component="'icons.' . $icon" />
+                                    </a>
+                                @endforeach
                             </div>
                         </div>
                     </div>

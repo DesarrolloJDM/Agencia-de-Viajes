@@ -2856,6 +2856,7 @@ Header Customization
   line-height: 1;
   margin-right: 15px;
 }
+
 .header-social a:hover {
   color: var(--theme-color);
 }
