@@ -82,6 +82,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
 
 Route::get('/reviews', [UserReviewController::class, 'index'])->name('review');
 Route::post('/reviews', [UserReviewController::class, 'addReview'])->name('addreview');
+Route::get('/blog', [BlogPostController::class, 'indexEntry'])->name('blog.entry');
 
 Route::get('/internationaltravels', function (){
     return view('components.public.internationalsection');    
