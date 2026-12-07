@@ -10,6 +10,7 @@
         </a>
         <ul class="sub-menu">
             <li><a href="{{ route('review') }}">Reseñas</a></li>
+            <li><a href="{{ route('blog.entry') }}">Blog</a></li>
         </ul>
     </li>
     <li class="menu-item-has-children">

@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreBlogPostRequest;
 use App\Models\BlogPost;
+use App\Http\Requests\StoreBlogPostRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -26,6 +26,12 @@ class BlogPostController extends Controller
         );
     }
 
+    public function indexEntry(): View
+    {
+        $posts = BlogPost::query()->where('status', 'published')->latest()->paginate(5);
+        return view('components.public.blog-entry', compact('posts'));
+    }
+
     public function create(): View
     {
         return view('admin.blog-add');
@@ -38,7 +44,7 @@ class BlogPostController extends Controller
         unset($data['featured_image']);
 
         $imagePath = $request->file('featured_image')?->store(
-            'public'
+            'public/blog'
         );
 
         $data['featured_image_path'] = $imagePath;
