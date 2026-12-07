@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer('components.public.header', function ($view): void {
+        View::composer(['components.public.header', 'public.contact',], function ($view): void {
             $view->with('siteSettings', Setting::query()->first());
         });
 

@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('content')
-    <x-public.breadcumb title="Ofertas" />
+    <x-public.breadcumb title="ofertas" />
 
     <section class="space-bottom">
         <div class="outer-wrap">

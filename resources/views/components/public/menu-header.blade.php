@@ -28,7 +28,7 @@
         </a>
     </li>
     <li>
-        <a href="#">Contacto</a>
+        <a href="{{ route('contact') }}">Contacto</a>
     </li>
     <li>
         @auth

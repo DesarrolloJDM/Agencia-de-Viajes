@@ -18,6 +18,10 @@ Route::get('/', function () {
     return view('public.home');
 })->name('home');
 
+Route::get('/contacto', function () {
+    return view('public.contact');
+})->name('contact');
+
 // Ofertas
 Route::get('/ofertas', [PublicOfferController::class, 'index'])->name('offers.index');
 Route::get('/ofertas/{offer}/imagen', [PublicOfferController::class, 'image'])->whereNumber('offer')->name('offers.image');
