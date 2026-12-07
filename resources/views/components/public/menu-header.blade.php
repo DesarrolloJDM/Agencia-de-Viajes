@@ -5,12 +5,13 @@
         </a>
     </li>
     <li class="menu-item-has-children">
-        <a href="#">
+        <a href="{{ route('about') }}">
             Nosotros
         </a>
         <ul class="sub-menu">
             <li><a href="{{ route('review') }}">Reseñas</a></li>
             <li><a href="{{ route('blog.entry') }}">Blog</a></li>
+            <li><a href="{{ route('blog') }}">Blogs</a></li>
         </ul>
     </li>
     <li class="menu-item-has-children">
@@ -18,8 +19,9 @@
             Destinos
         </a>
         <ul class="sub-menu">
-            <li><a href="#">Nacional</a></li>
+            <li><a href="{{ route('national') }}">Nacional</a></li>
             <li><a href="{{ route('international') }}">Internacional</a></li>
+            <li><a href="{{ route('hospitality') }}">Hotelería</a></li>
         </ul>
     </li>
     <li>

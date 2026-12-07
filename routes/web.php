@@ -18,9 +18,35 @@ Route::get('/', function () {
     return view('public.home');
 })->name('home');
 
+Route::get('/nosotros', function (){
+    return view('public.about');    
+})->name('about');
+
+Route::get('/articulos/articulo', function (){
+    return view('public.blog');    
+})->name('blog');
+
+Route::get('/articulos', function (){
+    return view('public.blog-list');    
+})->name('blog');
+
+
+
 Route::get('/contacto', function () {
     return view('public.contact');
 })->name('contact');
+
+Route::get('/nacional', function () {
+    return view('public.national');
+})->name('national');
+
+Route::get('/internacional', function (){
+    return view('public.international');    
+})->name('international');
+
+Route::get('/hoteleria', function (){
+    return view('public.hospitality');    
+})->name('hospitality');
 
 // Ofertas
 Route::get('/ofertas', [PublicOfferController::class, 'index'])->name('offers.index');
@@ -93,7 +119,3 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
 Route::get('/reviews', [UserReviewController::class, 'index'])->name('review');
 Route::post('/reviews', [UserReviewController::class, 'addReview'])->name('addreview');
 Route::get('/blog', [BlogPostController::class, 'indexEntry'])->name('blog.entry');
-
-Route::get('/internationaltravels', function (){
-    return view('components.public.internationalsection');    
-    })->name('international');

@@ -1,3 +1,12 @@
+@php
+  //año, mes, dia
+  $timezone = new \DateTimeZone(config('app.timezone', 'UTC'));
+  $startedAt = new \DateTimeImmutable('2018-11-11', $timezone);
+  $today = new \DateTimeImmutable('today', $timezone);
+
+  $experienceYears = $today < $startedAt ? 0 : $startedAt->diff($today)->y;
+@endphp
+
 <section class="space">
     <div class="container">
         <div class="row align-items-center">
@@ -6,7 +15,9 @@
                     <img class="img1" src="{{ asset('images/mainpic.jpeg') }}" alt="image1">
                     <img class="img2" src="{{ asset('images/nosotros-2.png') }}" alt="image2">
                     <div class="media-box1">
-                        <span class="media-info">7 Años</span>
+                        <span class="media-info">
+                          {{ $experienceYears }} {{ $experienceYears === 1 ? 'año' : 'años' }}
+                        </span>
                         <p class="media-text">De Experiencia</p>
                     </div>
                     <div class="media-box2">
@@ -72,16 +83,6 @@
               </div>
             </div>
           </div>
-          <!-- <div class="title-area">
-            <span class="sec-subtitle">Viaja Tus Sueños</span>
-            <h2 class="sec-title h1">Creamos experiencias de viaje pensadas para ti</h2>
-            <p class="sec-text">
-              En Viaja Tus Sueños creemos que cada viaje comienza con una ilusión. Por eso, te ayudamos a encontrar 
-              destinos, paquetes y experiencias que se adapten a tu estilo, presupuesto y forma de viajar.
-              Nuestro objetivo es que disfrutes cada etapa del viaje, desde la planeación hasta el regreso a casa, 
-              con la confianza de tener un equipo que te acompaña en todo momento.
-            </p>
-          </div> -->
         </div>
       </div>
       <div class="col-lg-6">
@@ -107,16 +108,6 @@
               </div>
             </div>
           </div>
-          <!-- <div class="title-area">
-            <span class="sec-subtitle">Viaja Tus Sueños</span>
-            <h2 class="sec-title h1">Creamos experiencias de viaje pensadas para ti</h2>
-            <p class="sec-text">
-              En Viaja Tus Sueños creemos que cada viaje comienza con una ilusión. Por eso, te ayudamos a encontrar 
-              destinos, paquetes y experiencias que se adapten a tu estilo, presupuesto y forma de viajar.
-              Nuestro objetivo es que disfrutes cada etapa del viaje, desde la planeación hasta el regreso a casa, 
-              con la confianza de tener un equipo que te acompaña en todo momento.
-            </p>
-          </div> -->
         </div>
       </div>
     </div>

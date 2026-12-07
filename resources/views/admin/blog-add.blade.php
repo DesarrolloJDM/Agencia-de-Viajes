@@ -87,7 +87,7 @@
                             for="featured_image"
                             class="form-label"
                         >
-                            Imagen destacada
+                            Imagen destacada (Recomendado: 1242x840px)
                         </label>
 
                         <input
