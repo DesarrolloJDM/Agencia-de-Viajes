@@ -10926,3 +10926,18 @@ Header Customization
 }
 
 /*# sourceMappingURL=style.css.map */
+.package-img .offer-card-media {
+    display: block;
+    width: 100%;
+    max-width: 423px;
+    aspect-ratio: 423 / 300;
+    overflow: hidden;
+}
+
+.package-img .offer-card-media > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}

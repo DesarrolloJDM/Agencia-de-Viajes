@@ -22,7 +22,7 @@
         </ul>
     </li>
     <li>
-        <a href="#">
+        <a href="{{ route('offers.index') }}">
             Ofertas
         </a>
     </li>

@@ -11,11 +11,17 @@ use App\Http\Controllers\Admin\TravelPackageController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Public\UserReviewController;
+use App\Http\Controllers\Public\PublicOfferController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('public.home');
 })->name('home');
+
+// Ofertas
+Route::get('/ofertas', [PublicOfferController::class, 'index'])->name('offers.index');
+Route::get('/ofertas/{offer}/imagen', [PublicOfferController::class, 'image'])->whereNumber('offer')->name('offers.image');
+Route::get('/ofertas/{offer}', [PublicOfferController::class, 'show'])->whereNumber('offer')->name('offers.show');
 
 
 // Inicio y cierre de sesion
@@ -86,23 +92,3 @@ Route::post('/reviews', [UserReviewController::class, 'addReview'])->name('addre
 Route::get('/internationaltravels', function (){
     return view('components.public.internationalsection');    
     })->name('international');
-    
-    // Route::get('/admin/reseñas', [AdminReviewController::class, 'index'])->name('reviews');
-    // Route::get('/admin/reseñas/pendientes', [AdminReviewController::class, 'getPendingReviews'])->name('get.pending.reviews');
-    // Route::get('/admin/reseñas/aceptadas', [AdminReviewController::class, 'getAcceptedReviews'])->name('get.accepted.reviews');
-    // Route::get('/admin/reseñas/rechazadas', [AdminReviewController::class, 'getRejectedReviews'])->name('get.rejected.reviews');
-    // Route::put('/admin/reseñas/{id}', [AdminReviewController::class, 'changeStatus'])->name('change.status.review');
-    
-    // Route::get('/admin/configuracion', function(){
-        //     return view('admin.settings');
-        // })->name('settings');
-        
-        // Route::get('/admin/paquetes', function(){
-        //     return view('admin.packages');
-        // })->name('packages');
-        
-        // Route::get('/admin/paquetes/crear', function(){
-        //     return view('admin.packages-add');
-        // })->name('packages-add');
-        
-        

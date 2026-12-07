@@ -96,7 +96,9 @@
                                 </div>
 
                                 <div class="col-12" id="image-group">
-                                    <label for="image" class="form-label">Imagen del anuncio</label>
+                                    <label for="image" class="form-label">
+                                        Imagen del anuncio (Recomendado: 1200x1600px)
+                                    </label>
                                     <input type="file" id="image" name="image" class="form-control"
                                            accept="image/jpeg,image/png,image/webp">
 

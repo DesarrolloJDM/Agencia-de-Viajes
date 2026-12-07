@@ -5,5 +5,5 @@
     <x-public.about />
     <x-public.blog />
     <x-public.tour />
-    <x-public.destination />
+    <x-public.offers-home />
 @endsection
