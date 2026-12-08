@@ -16,63 +16,50 @@
                 </div>
             </div>
         </div>
-        <div class="blog-style4">
-            <div class="blog-image">
-                <img src="{{ asset('images/tips-1.png') }}" alt="blog image">
-                <div class="category-tag">
-                    <a href="#"><i class="fas fa-tag"></i> 
-                        Tips
-                    </a>
-                </div>
-            </div>
-            <div class="blog-content" data-bg-src="{{ asset('images/blog-bg.png') }}">
-                <a class="blog-date" href="#"><i class="far fa-calendar-alt "></i> 
-                    Julio 21, 2026
-                </a>
-                <h3 class="blog-title">
-                    <a href="#">
-                        Planea tu viaje con anticipación
-                    </a>
-                </h3>
-                <p class="blog-text">
-                    Reservar vuelos, hospedaje y actividades con tiempo te ayuda a encontrar mejores precios, 
-                    evitar contratiempos y disfrutar una experiencia más tranquila desde el primer día.
-                </p>
-                <a class="vs-btn style4" href="#">
-                    Leer más
+        @foreach ($homeBlogPosts as $post)
+    @php
+        $articleUrl = route('blog.show', $post->id);
+        $excerpt = \Illuminate\Support\Str::limit(
+            \Illuminate\Support\Str::squish(
+                strip_tags((string) ($post->excerpt ?: $post->content))
+            ),
+            180,
+            preserveWords: true,
+        );
+    @endphp
+
+    <div class="blog-style4">
+        <div class="blog-image">
+            <x-public.blog-image :post="$post" variant="home" />
+
+            <div class="category-tag">
+                <a href="{{ route('blog') }}">
+                    <i class="fas fa-tag" aria-hidden="true"></i> Blog
                 </a>
             </div>
         </div>
-        <div class="blog-style4">
-            <div class="blog-image">
-                <img src="{{ asset('images/tips-2.png') }}" alt="blog image">
-                <div class="category-tag">
-                    <a href="#"><i class="fas fa-tag"></i> 
-                        Tips
-                    </a>
-                </div>
-            </div>
-            <div class="blog-content" data-bg-src="{{ asset('images/blog-bg.png') }}">
-                <a class="blog-date" href="#"><i class="far fa-calendar-alt "></i> 
-                    Julio 21, 2026
-                </a>
-                <h3 class="blog-title">
-                    <a href="#">
-                        Prepara solo lo necesario
-                    </a>
-                </h3>
-                <p class="blog-text">
-                    Lleva ropa cómoda, documentos importantes, cargadores y artículos básicos según el clima del destino. 
-                    Viajar ligero te permite moverte con mayor libertad y comodidad.
-                </p>
-                <a class="vs-btn style4" href="#">
-                    Leer más
-                </a>
-            </div>
+
+        <div class="blog-content" data-bg-src="{{ asset('images/blog-bg.png') }}">
+            <a class="blog-date" href="{{ $articleUrl }}">
+                <i class="far fa-calendar-alt" aria-hidden="true"></i>
+                {{ $post->published_at->locale('es')->translatedFormat('j \d\e F \d\e Y') }}
+            </a>
+
+            <h3 class="blog-title">
+                <a href="{{ $articleUrl }}">{{ $post->title }}</a>
+            </h3>
+
+            @if ($excerpt !== '')
+                <p class="blog-text">{{ $excerpt }}</p>
+            @endif
+
+            <a class="vs-btn style4" href="{{ $articleUrl }}">Leer más</a>
         </div>
     </div>
+@endforeach
+    </div>
     <div class="container justify-content-center text-center">
-        <a class="vs-btn" href="{{ route('blog.entry') }}">
+        <a class="vs-btn" href="{{ route('blog') }}">
             Ver Más Blogs
         </a>
     </div>

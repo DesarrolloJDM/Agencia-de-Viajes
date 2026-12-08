@@ -2,34 +2,31 @@
 
 @section('content')
     <x-public.breadcumb 
-        title="Artículos"
+      title="artículos" 
     />
 
-     <!-- Blog Content Area Start -->
-  <div class="vs-blog-wrapper space-top space-extra-bottom">
-    <div class="container">
-      <div class="row gx-30">
-        <div class="col-lg-8">
+    <div class="vs-blog-wrapper space-top space-extra-bottom">
+        <div class="container">
+            <div class="row gx-30">
+                <div class="col-lg-8 order-lg-2">
+                    @forelse ($posts as $post)
+                        <x-public.blog-single :post="$post" />
+                    @empty
+                        <p>Todavía no hay artículos publicados.</p>
+                    @endforelse
 
-          <x-public.blog-single />
-          <x-public.blog-single />
-          <x-public.blog-single />
-          
-          <div class="vs-pagination">
-            <ul>
-              <li><a href="#"><i class="fas fa-chevron-left"></i></a></li>
-              <li><a href="#">1</a></li>
-              <li><a href="#">2</a></li>
-              <li><a href="#">3</a></li>
-              <li><a href="#"><i class="fas fa-chevron-right"></i></a></li>
-            </ul>
-          </div>
+                    {{ $posts->onEachSide(1)->links('components.public.offers-pagination', [
+                        'paginationLabel' => 'Paginación de artículos',
+                    ]) }}
+                </div>
+
+                <aside class="col-lg-4 order-lg-2">
+                    <div class="sidebar-area">
+                        <x-public.search-blog :posts="$otherPosts" />
+                        <x-public.socialmedia-blogs />
+                    </div>
+                </aside>
+            </div>
         </div>
-
-        <x-public.search-blog />
-        <x-public.socialmedia-blogs />
-      </div>
     </div>
-  </div>
-  <!-- Blog Content Area End -->
 @endsection

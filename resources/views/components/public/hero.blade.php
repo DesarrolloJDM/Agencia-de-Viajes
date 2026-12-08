@@ -12,8 +12,8 @@
                                     Vive experiencias únicas, conoce nuevos destinos y crea recuerdos que 
                                     te acompañarán para siempre.
                                 </p>
-                                <a href="#" class="vs-btn style4">
-                                    Ver destinos
+                                <a href="{{ route('offers.index') }}" class="vs-btn style4">
+                                    Ver ofertas
                                 </a>
                             </div>
                         </div>
@@ -39,7 +39,7 @@
                                     Encuentra paquetes ideales para relajarte, descubrir nuevas culturas o 
                                     disfrutar unas vacaciones inolvidables.
                                 </p>
-                                <a href="#" class="vs-btn style4">Explorar viajes</a>
+                                <a href="{{ route('international') }}" class="vs-btn style4">Explorar viajes</a>
                             </div>
                         </div>
                         <div class="col-lg-6">
@@ -62,7 +62,7 @@
                                     Desde playas paradisíacas hasta ciudades llenas de vida, 
                                     tenemos el viaje perfecto para ti.
                                 </p>
-                                <a href="#" class="vs-btn style4">Reservar ahora</a>
+                                <a href="{{ route('international') }}" class="vs-btn style4">Reservar ahora</a>
                             </div>
                         </div>
                         <div class="col-lg-6">

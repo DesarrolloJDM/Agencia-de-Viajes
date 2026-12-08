@@ -10941,3 +10941,76 @@ Header Customization
     object-fit: cover;
     object-position: center;
 }
+
+.vs-blog-wrapper img.blog-photo {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.vs-blog-wrapper img.blog-photo--detail {
+    width: min(100%, 1242px);
+}
+
+.vs-blog-wrapper img.blog-photo--list {
+    width: 100%;
+    aspect-ratio: 1137 / 960;
+    object-fit: cover;
+}
+
+.vs-blog-wrapper .recent-post .media-img {
+    flex: 0 0 135px;
+    width: 135px;
+}
+
+.vs-blog-wrapper img.blog-photo--sidebar {
+    width: 135px;
+    aspect-ratio: 135 / 120;
+    object-fit: cover;
+}
+
+.vs-blog-wrapper img.blog-photo--neighbor {
+    width: 80px;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.blog-wrapper1 .blog-style4 .blog-image img.blog-photo--home {
+    display: block;
+    width: 100%;
+    max-width: 1049px;
+    height: auto;
+    aspect-ratio: 1049 / 803;
+    object-fit: cover;
+    object-position: center;
+}
+
+.travel-benefits__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .875rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.travel-benefits__item {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: .875rem;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border-radius: .75rem;
+}
+
+.travel-benefits__icon {
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+@media (max-width: 767.98px) {
+    .travel-benefits__grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Public\UserReviewController;
 use App\Http\Controllers\Public\PublicOfferController;
+use App\Http\Controllers\Public\PublicBlogController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -22,13 +23,13 @@ Route::get('/nosotros', function (){
     return view('public.about');    
 })->name('about');
 
-Route::get('/articulos/articulo', function (){
-    return view('public.blog');    
-})->name('blog');
 
-Route::get('/articulos', function (){
-    return view('public.blog-list');    
-})->name('blog');
+Route::get('/articulos', [PublicBlogController::class, 'index'])
+    ->name('blog');
+
+Route::get('/articulos/{id}', [PublicBlogController::class, 'show'])
+    ->whereNumber('id')
+    ->name('blog.show');
 
 
 

@@ -1,5 +1,5 @@
 @if ($paginator->hasPages())
-    <nav class="vs-pagination pt-lg-2" aria-label="Paginación de ofertas">
+    <nav class="vs-pagination pt-lg-2" aria-label="{{ $paginationLabel ?? 'Paginación de ofertas' }}">
         <ul>
             @if (! $paginator->onFirstPage())
                 <li>

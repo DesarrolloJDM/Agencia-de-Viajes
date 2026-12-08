@@ -46,14 +46,62 @@
             <li>Atención cercana y confiable.</li>
             <li>Viajes diseñados según tu presupuesto.</li>
           </ul>
-          <a href="#" class="vs-btn style4">Ver paquetes</a>
+          <a href="{{ route('international') }}" class="vs-btn style4">Ver paquetes</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+@php
+    $benefits = [
+        [
+            'icon' => 'fa-shield-alt',
+            'text' => 'Viaja Tus Sueños es una empresa legalmente establecida, contamos con registro nacional y estatal de turismo y registro ante el SAT.',
+        ],
+        [
+            'icon' => 'fa-map-marked-alt',
+            'text' => 'Conocemos una amplia variedad de destinos.',
+        ],
+        [
+            'icon' => 'fa-handshake',
+            'text' => 'Tenemos una amplia variedad de proveedores dentro y fuera del país.',
+        ],
+        [
+            'icon' => 'fa-headset',
+            'text' => 'Asistencia personalizada antes, durante y posterior al viaje.',
+        ],
+        [
+            'icon' => 'fa-graduation-cap',
+            'text' => 'Nos capacitamos constantemente.',
+        ],
+        [
+            'icon' => 'fa-tags',
+            'text' => 'Contamos con las mejores tarifas en el mercado, además de promociones exclusivas de ventas especiales y outlets.',
+        ],
+    ];
+@endphp
+
 <section class="space">
+    <div class="container">
+        <div class="text-center mb-4">
+            <span class="sec-subtitle">Viaja Tus Sueños</span>
+            <h2 class="sec-title h1">¿POR QUÉ VIAJAR CON NOSOTROS?</h2>
+        </div>
+
+        <ul class="travel-benefits__grid">
+            @foreach ($benefits as $benefit)
+                <li class="travel-benefits__item bg-info border border-info text-white">
+                    <i class="fas {{ $benefit['icon'] }} travel-benefits__icon"
+                       aria-hidden="true"></i>
+
+                    <p class="mb-0 text-white">{{ $benefit['text'] }}</p>
+                </li>
+            @endforeach
+        </ul>
+    </div>
+</section>
+{{-- <section class="space">
   <div class="container">
     <div class="row align-items-center">
       <span class="sec-subtitle text-center">Viaja Tus Sueños</span>
@@ -112,4 +160,4 @@
       </div>
     </div>
   </div>
-</section>
+</section> --}}

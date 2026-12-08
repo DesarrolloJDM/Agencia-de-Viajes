@@ -1,78 +1,68 @@
 @extends('layouts.public')
 
 @section('content')
-    <x-public.breadcumb 
-        title="blog"
-    />
+    <x-public.breadcumb title="Blog" />
 
-    <!-- Blog details Content Area Start -->
-  <div class="vs-blog-wrapper vs-blog-details space-top space-extra-bottom">
-    <div class="container">
-      <div class="row gx-30">
-        {{-- Articulo Inicio --}}
-        <div class="col-lg-8">
-          <div class="vs-blog blog-single">
-            <div class="blog-img">
-              <img src="{{ asset('images/blog-comodin.png') }}" alt="blog image">
-            </div>
-            <div class="blog-content">
-              <h2 class="blog-title">
-                Titulo Articulo
-                </h2>
-              <div class="blog-meta">
-                <a href="blog.html"><i class="far fa-calendar"></i>24 Feb, 2022</a>
-                <a href="blog.html"><i class="fal fa-user"></i>by admin</a>
-              </div>
-              <p>Nulla porttitor accumsan tincidunt. Curabitur aliquet quam id dui posuere blandit. Vestibulum ac diam
-                sit amet for a quam vehicula elementum sed sit amet dui. Donec sollicitudin molestie malesuada. Donec
-                sollicitudin molestie malesuada. Proin eget tortor risus. Quisque velit nisi, pretium ut lacinia in,
-                elementum id enim. Pellentesque in ipsum id orci porta dapibus. Vestibulum ac diam sit amet quam
-                vehicula elementum sed sit amet dui. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque
-                velit nisi, pretium ut lacinia in, elementum id enim. Pellentesque in ipsum id orci porta dapibus.
-                Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui. Lorem ipsum dolor sit amet,
-                consectetur adipiscing ipsum dolor sit amet, consectetur elit.
-                </p>
-            
+    <div class="vs-blog-wrapper vs-blog-details space-top space-extra-bottom">
+        <div class="container">
+            <div class="row gx-30">
+                <div class="col-lg-8 order-lg-2">
+                    <article class="vs-blog blog-single">
+                        <div class="blog-img">
+                            <x-public.blog-image :post="$post" />
+                        </div>
 
-              
-              
-            
-              <div class="post-pagination">
-                <div class="row justify-content-between align-items-center">
-                  <div class="col">
-                    <div class="post-pagi-box prev">
-                      <a href="blog-details.html"><img src="assets/img/blog/page-1-1.jpg" alt="pagi"></a>
-                      <a href="blog-details.html" class="pagi-title">Anterior</a>
-                    </div>
-                  </div>
-                  <div class="col-auto d-none d-sm-block">
-                    <a href="blog.html" class="pagi-icon"><i class="fas fa-th"></i></a>
-                  </div>
-                  <div class="col">
-                    <div class="post-pagi-box next">
-                      <a href="blog-details.html"><img src="assets/img/blog/page-1-2.jpg" alt="pagi"></a>
-                      <a href="blog-details.html" class="pagi-title">Siguiente</a>
-                    </div>
-                  </div>
+                        <div class="blog-content">
+                            <h1 class="blog-title">{{ $post->title }}</h1>
+
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar" aria-hidden="true"></i> {{ $post->published_at->format('d/m/Y') }}</span>
+                                <span><i class="fal fa-user" aria-hidden="true"></i> {{ $post->author?->full_name ?? 'Viaja tus Sueños' }}</span>
+                            </div>
+
+                            <div class="blog-article-body">{!! $articleHtml !!}</div>
+
+                            <nav class="post-pagination" aria-label="Navegación de artículos">
+                                <div class="row justify-content-between align-items-center">
+                                    <div class="col">
+                                        @if ($previousPost)
+                                            <a href="{{ route('blog.show', $previousPost->id) }}"
+                                               class="post-pagi-box prev" rel="prev">
+                                                <x-public.blog-image :post="$previousPost" variant="neighbor" />
+                                                <span class="pagi-title">Anterior</span>
+                                            </a>
+                                        @endif
+                                    </div>
+
+                                    <div class="col-auto">
+                                        <a href="{{ route('blog') }}" class="pagi-icon"
+                                           aria-label="Volver a todos los artículos">
+                                            <i class="fas fa-th" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+
+                                    <div class="col">
+                                        @if ($nextPost)
+                                            <a href="{{ route('blog.show', $nextPost->id) }}"
+                                               class="post-pagi-box next" rel="next">
+                                                <x-public.blog-image :post="$nextPost" variant="neighbor" />
+                                                <span class="pagi-title">Siguiente</span>
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                            </nav>
+                        </div>
+                    </article>
                 </div>
-              </div>
+
+                <aside class="col-lg-4 order-lg-1">
+                    <div class="sidebar-area">
+                        <x-public.search-blog :posts="$otherPosts" />
+                        <x-public.socialmedia-blogs />
+                    </div>
+                </aside>
             </div>
-          </div>
         </div>
-        {{-- Articulo Fin --}}
-
-        
-
-            
-
-           
-            <x-public.search-blog />
-           
-           <x-public.socialmedia-blogs />
-
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
 @endsection

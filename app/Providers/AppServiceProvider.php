@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Offer;
 use App\Models\Setting;
+use App\Models\BlogPost;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer(['components.public.header', 'public.contact',], function ($view): void {
+        View::composer(['components.public.header', 'public.contact','components.public.socialmedia-blogs',], function ($view): void {
             $view->with('siteSettings', Setting::query()->first());
         });
 
@@ -37,6 +38,36 @@ class AppServiceProvider extends ServiceProvider
             ->latest('id')
             ->limit(8)
             ->get());
+        });
+
+        View::composer('components.public.blog', function ($view): void {
+            $previousIds = session('home.blog_ids', []);
+
+            $published = BlogPost::query()
+                ->where('status', 'published')
+                ->where('published_at', '<=', now());
+
+            $posts = (clone $published)
+                ->whereNotIn('id', $previousIds)
+                ->inRandomOrder()
+                ->limit(2)
+                ->get();
+
+            $missing = 2 - $posts->count();
+
+            if ($missing > 0 && $previousIds !== []) {
+                $posts = $posts->concat(
+                    (clone $published)
+                        ->whereIn('id', $previousIds)
+                        ->inRandomOrder()
+                        ->limit($missing)
+                        ->get()
+                );
+            }
+
+            session(['home.blog_ids' => $posts->pluck('id')->all()]);
+
+            $view->with('homeBlogPosts', $posts);
         });
     }
 }

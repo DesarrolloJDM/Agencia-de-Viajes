@@ -43,9 +43,7 @@ class BlogPostController extends Controller
         $data = $request->validated();
         unset($data['featured_image']);
 
-        $imagePath = $request->file('featured_image')?->store(
-            'public/blog'
-        );
+        $imagePath = $request->file('featured_image')?->store('blog', 'public');
 
         $data['featured_image_path'] = $imagePath;
         $data['author_id'] = $request->user()->id;
