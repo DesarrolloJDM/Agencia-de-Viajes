@@ -16,7 +16,7 @@
                 </div>
             </div>
         </div>
-        @foreach ($homeBlogPosts as $post)
+        @foreach ($homeBlogPosts as $post) 
     @php
         $articleUrl = route('blog.show', $post->id);
         $excerpt = \Illuminate\Support\Str::limit(
@@ -59,8 +59,8 @@
 @endforeach
     </div>
     <div class="container justify-content-center text-center">
-        <a class="vs-btn" href="{{ route('blog') }}">
-            Ver Más Blogs
+        <a class="vs-btn" href="{{ route('blog.entry') }}">
+            Ver Blogs
         </a>
     </div>
 </div>

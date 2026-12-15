@@ -25,13 +25,11 @@ Route::get('/nosotros', function (){
 
 
 Route::get('/articulos', [PublicBlogController::class, 'index'])
-    ->name('blog');
+    ->name('blog'); 
 
 Route::get('/articulos/{id}', [PublicBlogController::class, 'show'])
     ->whereNumber('id')
     ->name('blog.show');
-
-
 
 Route::get('/contacto', function () {
     return view('public.contact');
@@ -103,6 +101,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
 
     Route::get('/reseñas', [AdminReviewController::class, 'index'])->name('reviews');
     Route::put('/reseñas/{id}', [AdminReviewController::class, 'changeStatus'])->name('change.status.review');
+    Route::delete('/reseñas/{id}', [AdminReviewController::class, 'destroy'])->name('review.destroy');
 
     // =============== ELIMINAR INICIO =============== //
     // Destination
@@ -115,7 +114,6 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
     ])->only(['index','create','store','destroy',]);
     // =============== ELIMINAR FIN =============== //
 });
-
 
 Route::get('/reviews', [UserReviewController::class, 'index'])->name('review');
 Route::post('/reviews', [UserReviewController::class, 'addReview'])->name('addreview');

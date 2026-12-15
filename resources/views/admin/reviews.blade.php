@@ -118,7 +118,7 @@
                 <div class="tab-pane fade align-items-center" id="accepted" role="tabpanel" aria-labelledby="reviews-accepted-list">
                     @if($totalAcceptedReviews === 0)
                         <h2 class="sec-title h2">
-                            No hay reseñas acceptadas aún...
+                            No hay reseñas aceptadas aún...
                         </h2>
                     @else
                         @foreach($AcceptedReviews as $AcceptedReview)

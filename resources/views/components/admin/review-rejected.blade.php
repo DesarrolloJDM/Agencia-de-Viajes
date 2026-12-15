@@ -16,7 +16,7 @@
                                 ? \Illuminate\Support\Facades\Storage::disk('public')->url($review->image_path) 
                                 : asset('images/admin/logo.png') }}"
                         alt="Review Image"
-                        class="img-size-96 justify-content-center align-items-center"
+                        class="img-size-256 justify-content-center align-items-center"
                     />
                 </div>
 
@@ -58,10 +58,12 @@
                     </label>
                 </div>
             </div>
-            {{-- <div class="card-footer">
-                <button type="submit" class="btn btn-success" name="status" value="accepted">Aprobar</button>
-                <button type="submit" class="btn btn-danger" name="status" value="rejected">Rechazar</button>
-            </div> --}}
-        {{-- </form> --}}
+            <div class="card-footer">
+                <form method="POST" action="{{ route('admin.review.destroy', $review->id) }}" >
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger" name="status" value="deleted">Borrar</button>
+                </form>
+            </div>
     </div>
 </div>

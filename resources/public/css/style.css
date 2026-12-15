@@ -1392,6 +1392,16 @@ textarea.is-invalid {
   object-fit: cover;
 }
 
+.img-size-128 {
+  width: 128px;
+  object-fit: cover;
+}
+
+.img-size-256 {
+  width: 256px;
+  object-fit: cover;
+}
+
 .image-scale-hover {
   overflow: hidden;
 }

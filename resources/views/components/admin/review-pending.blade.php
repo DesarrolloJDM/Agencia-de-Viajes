@@ -16,7 +16,7 @@
                                 ? \Illuminate\Support\Facades\Storage::disk('public')->url($review->image_path) 
                                 : asset('images/admin/logo.png') }}"
                         alt="Review Image"
-                        class="img-size-96 justify-content-center align-items-center"
+                        class="img-size-256 justify-content-center align-items-center"
                     />
                 </div>
 

@@ -33,24 +33,20 @@
                                             ? \Illuminate\Support\Facades\Storage::disk('public')->url($review->image_path) 
                                             : asset('images/paquete-3.png') }}"
                                     alt="Review Image"
-                                    class="img-size-96"
+                                    class="img-size-256"
                                 />
                             </div>
                             <div class="card border-0 p-2">
                                 <div class="card-title d-flex">
-                                    {{-- asset('images/nosotros-1.png') --}}
-                                    {{-- <img class="rounded-circle review-profile-img" src={{ asset($review->user_image_path) }} alt="image2"> --}}
                                     <div class="ps-2">
-                                        {{-- Juan Sánchez --}}
                                         <h3 class="package-title">{{ $review->username }}</h3>
-                                        {{-- <span>Visitó: Cancún</span><br> --}}
-                                        <span>Nivel de Satisfacción: {{ $review->rate }} <span>&starf;</span></span>
+                                        <span class="package-review">Nivel de Satisfacción: {{ $review->rate }} <i class="fas fa-star"></i></span>
                                     </div>
                                 </div>
                                 <div class="card-body">
-                                    <p class="sec-text">
+                                    <span class="sec-text">
                                         {{ $review->comment }}
-                                    </p>
+                                    </span>
                                 </div>
                             </div>
                         </div>
