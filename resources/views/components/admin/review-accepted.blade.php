@@ -9,14 +9,14 @@
                 </div>
             </div>
             <div class="card-body">
-
+ 
                 <div class="form-floating mb-3">
                     <img
                         src="{{ $review->image_path 
                                 ? \Illuminate\Support\Facades\Storage::disk('public')->url($review->image_path) 
                                 : asset('images/admin/logo.png') }}"
                         alt="Review Image"
-                        class="img-size-96 justify-content-center align-items-center"
+                        class="img-size-256 justify-content-center align-items-center"
                     />
                 </div>
 

@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Offer;
 use App\Models\Setting;
 use App\Models\BlogPost;
+use App\Models\Review;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -38,6 +39,15 @@ class AppServiceProvider extends ServiceProvider
             ->latest('id')
             ->limit(8)
             ->get());
+        });
+
+        View::composer('components.public.tour', function ($view): void {
+            $reviews = Review::query()
+            ->where('status', 'accepted')
+            ->latest()
+            ->paginate(5);
+
+            $view->with('reviews', $reviews);
         });
 
         View::composer('components.public.blog', function ($view): void {

@@ -46,7 +46,7 @@
             <li>Atención cercana y confiable.</li>
             <li>Viajes diseñados según tu presupuesto.</li>
           </ul>
-          <a href="{{ route('international') }}" class="vs-btn style4">Ver paquetes</a>
+          <a href="{{ route('offers.index') }}" class="vs-btn style4">Ver Ofertas</a>
         </div>
       </div>
     </div>
