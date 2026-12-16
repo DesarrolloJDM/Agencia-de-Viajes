@@ -10,3 +10,7 @@ Nacionales
 tamaño recomendado imagen de perfil 160x160px
 
 tamaño recomendado image post 1200x1600px
+
+php artisan db:seed
+php artisan migrate:fresh
+

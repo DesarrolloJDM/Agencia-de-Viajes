@@ -1,7 +1,7 @@
 @php
   //año, mes, dia
   $timezone = new \DateTimeZone(config('app.timezone', 'UTC'));
-  $startedAt = new \DateTimeImmutable('2018-11-11', $timezone);
+  $startedAt = new \DateTimeImmutable('2018-10-11', $timezone);
   $today = new \DateTimeImmutable('today', $timezone);
 
   $experienceYears = $today < $startedAt ? 0 : $startedAt->diff($today)->y;

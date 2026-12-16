@@ -105,9 +105,9 @@
 
             <p class="mb-1">
                 {{-- <a href="{{ route('reset') }}"> --}}
-                <a href="#">
+                {{-- <a href="#">
                     Olvidé mi contraseña
-                </a>
+                </a> --}}
             </p>
         </div>
     </div>

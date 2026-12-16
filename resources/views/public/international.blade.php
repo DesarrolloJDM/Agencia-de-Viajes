@@ -14,15 +14,7 @@
                         <div class="col-xl-12 col-lg-12 col-sm-12 pb-4">
                             <div class="hero-bottom">
                                 <div class="container">
-                                    <iframe 
-                                        src="https://www.megatravel.com.mx/tools/ofertas-viaje.php?Dest=&txtColor=000000&lblTPaq=00b3ff&lblTRange=00b3ff&lblNumRange=ff7200&itemBack=eeeeee&ItemHov=2c3e50&txtColorHov=ffffff&ff=1" 
-                                        width="100%" 
-                                        height="1200" 
-                                        border="0" 
-                                        align="center" 
-                                        allowtransparency="true" 
-                                        frameborder="0"
-                                    ></iframe>
+                                    <iframe src="https://www.megatravel.com.mx/tools/vi.php?Dest=7&txtColor=333333&aColor=333333&ahColor=FF6600&thBG=28B1DF&thTxColor=333333&ff=9" width="800" height="1200" border="0" align="left" allowtransparency="true" frameborder="0"></iframe>
                                 </div>
                             </div>
                         </div>
