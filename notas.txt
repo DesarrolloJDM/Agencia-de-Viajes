@@ -14,3 +14,6 @@ tamaño recomendado image post 1200x1600px
 php artisan db:seed
 php artisan migrate:fresh
 
+
+color: #37d4d9
+

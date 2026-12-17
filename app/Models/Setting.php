@@ -19,6 +19,8 @@ use Illuminate\Database\Eloquent\Model;
     'whatsapp_url',
     'google_maps_url',
     'logo_path',
+    'phone_secondary',
+    'whatsapp_secondary_url',
 ])]
 
 

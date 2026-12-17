@@ -16,14 +16,20 @@
         $phoneDigits = preg_replace('/\D/', '', $phone);
         $phoneHref = (str_starts_with($phone, '+') ? '+' : '') . $phoneDigits;
 
+        $phone_secondary = trim((string) $siteSettings?->phone_secondary);
+        $phoneDigits_secondary = preg_replace('/\D/', '', $phone_secondary);
+        $phoneHref_secondary = (str_starts_with($phone_secondary, '+') ? '+' : '') . $phoneDigits_secondary;
+
         $email = trim((string) $siteSettings?->email);
         $whatsappUrl = trim((string) $siteSettings?->whatsapp_url);
+        $whatsappUrl_secondary = trim((string) $siteSettings?->whatsapp_url_secondary);
         $mapsUrl = trim((string) $siteSettings?->google_maps_url);
 
         $isWebUrl = fn ($url) => filter_var($url, FILTER_VALIDATE_URL) !== false
             && preg_match('~\Ahttps?://~i', $url);
 
         $hasWhatsApp = $isWebUrl($whatsappUrl);
+        $hasWhatsApp_secondary = $isWebUrl($whatsappUrl_secondary);
         $hasMap = $isWebUrl($mapsUrl);
         $canEmbedMap = $hasMap && str_starts_with($mapsUrl, 'https://www.google.com/maps/embed?');
     @endphp
@@ -56,7 +62,11 @@
                             @if ($phoneDigits !== '' || $email !== '' || $hasWhatsApp)
                                 <ul class="contact-box_list">
                                     @if ($phoneDigits !== '')
-                                        <li>Teléfono: <a href="tel:{{ $phoneHref }}">{{ $phone }}</a></li>
+                                        <li>Teléfono Principal: <a href="tel:{{ $phoneHref }}">{{ $phone }}</a></li>
+                                    @endif
+
+                                    @if ($phoneDigits_secondary !== '')
+                                        <li>Teléfono: <a href="tel:{{ $phoneHref_secondary }}">{{ $phone_secondary }}</a></li>
                                     @endif
 
                                     @if ($email !== '')
@@ -66,7 +76,15 @@
                                     @if ($hasWhatsApp)
                                         <li>
                                             <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer">
-                                                Escríbenos por WhatsApp
+                                                WhatsApp Principal
+                                            </a>
+                                        </li>
+                                    @endif
+
+                                    @if ($hasWhatsApp)
+                                        <li>
+                                            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer">
+                                                WhatsApp
                                             </a>
                                         </li>
                                     @endif

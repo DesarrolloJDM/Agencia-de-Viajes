@@ -7,7 +7,9 @@
 
     $email = $siteSettings?->email;
     $phone = $siteSettings?->phone;
+    $phone_secondary = $siteSettings?->phone_secondary;
     $phoneHref = preg_replace('/[^\d+]/', '', (string) $phone);
+    $phoneHref_secondary = preg_replace('/[^\d+]/', '', (string) $phone_secondary);
 @endphp
 
 <div class="vs-menu-wrapper">
@@ -41,6 +43,13 @@
                             <li>
                                 <i class="fas fa-phone-alt" aria-hidden="true"></i>
                                 <a href="tel:{{ $phoneHref }}">{{ $phone }}</a>
+                            </li>
+                        @endif
+
+                        @if (filled($phoneHref_secondary))
+                            <li>
+                                <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                                <a href="tel:{{ $phoneHref_secondary }}">{{ $phone_secondary }}</a>
                             </li>
                         @endif
                     </ul>

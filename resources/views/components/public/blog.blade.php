@@ -59,7 +59,7 @@
 @endforeach
     </div>
     <div class="container justify-content-center text-center">
-        <a class="vs-btn" href="{{ route('blog.entry') }}">
+        <a class="vs-btn" href="{{ route('blog') }}">
             Ver Blogs
         </a>
     </div>

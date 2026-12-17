@@ -105,6 +105,24 @@
                                             />
                                         </div>
                                         <div class="col-md-6">
+                                            <label class="form-label" for="settings-phone-secondary">
+                                                Teléfono alternativo
+                                            </label>
+
+                                            <input
+                                                type="tel"
+                                                name="phone_secondary"
+                                                id="settings-phone-secondary"
+                                                class="form-control @error('phone_secondary') is-invalid @enderror"
+                                                value="{{ old('phone_secondary', $settings->phone_secondary ?? '') }}"
+                                                maxlength="30"
+                                            />
+
+                                            @error('phone_secondary')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                        <div class="col-md-6">
                                             <label class="form-label" for="settings-street"> 
                                                 Calle
                                             </label>
@@ -197,6 +215,7 @@
                                                 'instagram_url' => 'Instagram',
                                                 'tiktok_url' => 'Tiktok',
                                                 'whatsapp_url' => 'Whatsapp',
+                                                'whatsapp_secondary_url' => 'WhatsApp alternativo',
                                                 'google_maps_url' => 'Google Maps',
                                             ];
                                         @endphp

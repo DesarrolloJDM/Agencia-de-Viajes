@@ -24,6 +24,7 @@ class SettingController extends Controller
         $validated = $request->validate([
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:30'],
+            'phone_secondary' => ['nullable', 'string', 'max:30'],
             'street' => ['nullable', 'string', 'max:255'],
             'street_number' => ['nullable', 'string', 'max:20'],
             'postal_code' => ['nullable', 'string', 'max:10'],
@@ -47,6 +48,7 @@ class SettingController extends Controller
             'instagram_url' => ['nullable', 'url', 'max:2048'],
             'tiktok_url' => ['nullable', 'url', 'max:2048'],
             'whatsapp_url' => ['nullable', 'url', 'max:2048'],
+            'whatsapp_secondary_url' => ['nullable', 'url', 'max:2048'],
             'google_maps_url' => ['nullable', 'url', 'max:2048'],
         ]);
 

@@ -73,22 +73,27 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('review') }}"><i class="far fa-angle-right"></i> 
+                                    <a href="{{ route('about') }}"><i class="far fa-angle-right"></i> 
                                         Nosotros
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#"><i class="far fa-angle-right"></i> 
-                                        Destinos
+                                    <a href="{{ route('national') }}"><i class="far fa-angle-right"></i> 
+                                        Nacional
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#"><i class="far fa-angle-right"></i> 
+                                    <a href="{{ route('international') }}"><i class="far fa-angle-right"></i> 
+                                        Internacional
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('offers.index') }}"><i class="far fa-angle-right"></i> 
                                         Ofertas
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#"><i class="far fa-angle-right"></i> 
+                                    <a href="{{ route('contact') }}"><i class="far fa-angle-right"></i> 
                                         Contacto
                                     </a>
                                 </li>
