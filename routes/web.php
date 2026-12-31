@@ -14,6 +14,8 @@ use App\Http\Controllers\Public\UserReviewController;
 use App\Http\Controllers\Public\PublicOfferController;
 use App\Http\Controllers\Public\PublicBlogController;
 use Illuminate\Support\Facades\Route;
+use App\Models\BlogPost;
+use App\Models\Offer;
 
 // ======= Pagina Web ====== //
 // Inicio
@@ -56,11 +58,6 @@ Route::get('/ofertas/{offer}', [PublicOfferController::class, 'show'])->whereNum
 Route::get('/contacto', function () {
     return view('public.contact');
 })->name('contact');
-
-
-
-
-
 
 // Inicio y cierre de sesion
 Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -122,3 +119,41 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
     Route::get('/blog', [BlogPostController::class, 'indexEntry'])->name('blog.entry');
     // =============== ELIMINAR FIN =============== //
 });
+
+Route::get('/sitemap.xml', function () {
+    $baseUrl = rtrim(config('app.url'), '/');
+
+    $paginas = collect([
+        'home',
+        'about',
+        'review',
+        'blog',
+        'national',
+        'international',
+        'hospitality',
+        'offers.index',
+        'contact',
+    ])->map(fn (string $nombre) => route($nombre, [], false));
+
+    $articulos = BlogPost::query()
+        ->where('status', 'published')
+        ->where('published_at', '<=', now())
+        ->pluck('id')
+        ->map(fn ($id) => route('blog.show', ['id' => $id], false));
+
+    $ofertas = Offer::query()
+        ->visible()
+        ->pluck('id')
+        ->map(fn ($id) => route('offers.show', ['offer' => $id], false));
+
+    $urls = $paginas
+        ->concat($articulos)
+        ->concat($ofertas)
+        ->map(fn (string $ruta) => $baseUrl . '/' . ltrim($ruta, '/'))
+        ->unique()
+        ->values();
+
+    return response()->view('sitemap', ['urls' => $urls], 200, [
+        'Content-Type' => 'application/xml; charset=UTF-8',
+    ]);
+})->name('sitemap');

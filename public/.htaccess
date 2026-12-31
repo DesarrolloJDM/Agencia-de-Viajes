@@ -5,6 +5,13 @@
 
     RewriteEngine On
 
+    # Unificar HTTP y www en https://travelyourdreams.mx
+    RewriteCond %{REQUEST_URI} !^/\.well-known/(acme-challenge|pki-validation)/ [NC]
+    RewriteCond %{HTTP_HOST} ^(www\.)?travelyourdreams\.mx$ [NC]
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^ https://travelyourdreams.mx%{REQUEST_URI} [R=301,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
