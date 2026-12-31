@@ -1,5 +1,12 @@
 @extends('layouts.public')
+    @php
+        $textoSeo = html_entity_decode(strip_tags((string) $post->content), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $descripcionSeo = \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish($textoSeo), 155, '…');
+    @endphp
 
+    @section('seo_title', $post->title . ' | Viaja Tus Sueños')
+    @section('seo_description', $descripcionSeo ?: 'Lee este artículo de viajes en Viaja Tus Sueños.')
+    @section('og_type', 'article')
 @section('content')
     <x-public.breadcumb title="Blog" />
 

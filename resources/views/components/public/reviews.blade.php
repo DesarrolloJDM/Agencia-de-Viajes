@@ -1,5 +1,6 @@
 @extends('layouts.public')
-
+    @section('seo_title', 'Reseñas de viajeros | Viaja Tus Sueños')
+    @section('seo_description', 'Lee las opiniones de quienes han viajado con Viaja Tus Sueños y conoce su experiencia con nuestro servicio.')
 @section('content')
 <section class="space">
     <div class="container">

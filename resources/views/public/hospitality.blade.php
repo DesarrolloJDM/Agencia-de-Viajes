@@ -1,5 +1,6 @@
 @extends('layouts.public')
-
+    @section('seo_title', 'Hoteles y opciones de hospedaje | Viaja Tus Sueños')
+    @section('seo_description', 'Consulta opciones de hospedaje para tu próximo viaje y encuentra un hotel que se ajuste a tu destino y presupuesto.')
 @section('content')
 
     <x-public.breadcumb 

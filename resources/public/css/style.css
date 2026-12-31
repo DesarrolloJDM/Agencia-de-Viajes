@@ -10527,7 +10527,7 @@ Header Customization
   visibility: visible;
   transition: all ease 0.4s;
 }
-.destiniation-layout1 .slick-current .destination-style3::before .destination-text,
+/* .destiniation-layout1 .slick-current .destination-style3::before .destination-text, */
 .destiniation-layout1 .slick-current .destination-style3 .destination-info .destination-text {
   visibility: visible;
   opacity: 1;

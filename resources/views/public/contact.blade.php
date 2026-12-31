@@ -1,5 +1,6 @@
 @extends('layouts.public')
-
+    @section('seo_title', 'Contacto y asesoría de viajes | Viaja Tus Sueños')
+    @section('seo_description', 'Comunícate con Viaja Tus Sueños para cotizar un viaje, resolver dudas sobre un paquete o recibir asesoría para tus vacaciones.')
 @section('content')
     @php
         $street = trim(($siteSettings?->street ?? '') . ' ' . ($siteSettings?->street_number ?? ''));

@@ -17,16 +17,15 @@ class AdminUserSeeder extends Seeder
     {
         User::firstOrCreate(
             [
-                'email' => 'desarrollo@juarezdigimark.com',
+                'email' => 'admin@travelyourdreams.mx',
             ],
             [
-                'name' => 'user',
-                'last_name' => 'test',
+                'name' => 'Acceso',
+                'last_name' => 'Admin',
                 'password' => 'temporal.2026',
                 'role' => UserRole::Admin,
                 'status' => UserStatus::Active,
                 'email_verified_at' => now(),
-
             ],
         );
     }

@@ -1,5 +1,6 @@
 @extends('layouts.public')
-
+    @section('seo_title', 'Ofertas de viaje nacionales e internacionales | Viaja Tus Sueños')
+    @section('seo_description', 'Consulta las ofertas vigentes de Viaja Tus Sueños y revisa los detalles de cada promoción antes de planear tu viaje.')
 @section('content')
     <x-public.breadcumb title="ofertas" />
 

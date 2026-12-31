@@ -15,36 +15,36 @@ use App\Http\Controllers\Public\PublicOfferController;
 use App\Http\Controllers\Public\PublicBlogController;
 use Illuminate\Support\Facades\Route;
 
+// ======= Pagina Web ====== //
+// Inicio
 Route::get('/', function () {
     return view('public.home');
 })->name('home');
 
+// Nosotros
 Route::get('/nosotros', function (){
-    return view('public.about');    
+    return view('public.about');
 })->name('about');
 
+// Reviews
+Route::get('/reviews', [UserReviewController::class, 'index'])->name('review');
+Route::post('/reviews', [UserReviewController::class, 'addReview'])->name('addreview');
 
-Route::get('/articulos', [PublicBlogController::class, 'index'])
-    ->name('blog'); 
+// Blog
+Route::get('/articulos', [PublicBlogController::class, 'index'])->name('blog');
+Route::get('/articulos/{id}', [PublicBlogController::class, 'show'])->whereNumber('id')->name('blog.show');
 
-Route::get('/articulos/{id}', [PublicBlogController::class, 'show'])
-    ->whereNumber('id')
-    ->name('blog.show');
-
-Route::get('/contacto', function () {
-    return view('public.contact');
-})->name('contact');
-
+// Destinos
 Route::get('/nacional', function () {
     return view('public.national');
 })->name('national');
 
 Route::get('/internacional', function (){
-    return view('public.international');    
+    return view('public.international');
 })->name('international');
 
 Route::get('/hoteleria', function (){
-    return view('public.hospitality');    
+    return view('public.hospitality');
 })->name('hospitality');
 
 // Ofertas
@@ -52,15 +52,21 @@ Route::get('/ofertas', [PublicOfferController::class, 'index'])->name('offers.in
 Route::get('/ofertas/{offer}/imagen', [PublicOfferController::class, 'image'])->whereNumber('offer')->name('offers.image');
 Route::get('/ofertas/{offer}', [PublicOfferController::class, 'show'])->whereNumber('offer')->name('offers.show');
 
+// Contacto
+Route::get('/contacto', function () {
+    return view('public.contact');
+})->name('contact');
+
+
+
+
+
 
 // Inicio y cierre de sesion
 Route::get('/login', [LoginController::class, 'create'])->name('login');
 Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 Route::put('/login/{email}', [LoginController::class, 'update'])->name('login.update');
-// Route::get('/reset', function() {
-//     return view('auth.reset-password');
-// })->name('reset');
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
     // Dashboard
@@ -87,7 +93,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
     Route::resource('proveedores', SupplierController::class)->parameters([
         'proveedores' => 'supplier',
     ])->only(['index', 'store', 'update', 'destroy']);
-    
+
     // Users
     Route::resource('usuarios', UserController::class)->parameters([
         'usuarios' => 'user',
@@ -112,9 +118,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function(){
     Route::resource('paquetes', TravelPackageController::class)->parameters([
         'paquetes' => 'travelPackage',
     ])->only(['index','create','store','destroy',]);
+
+    Route::get('/blog', [BlogPostController::class, 'indexEntry'])->name('blog.entry');
     // =============== ELIMINAR FIN =============== //
 });
-
-Route::get('/reviews', [UserReviewController::class, 'index'])->name('review');
-Route::post('/reviews', [UserReviewController::class, 'addReview'])->name('addreview');
-Route::get('/blog', [BlogPostController::class, 'indexEntry'])->name('blog.entry');

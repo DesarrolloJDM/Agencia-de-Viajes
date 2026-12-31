@@ -114,7 +114,10 @@
                             Viaja tus Sueños
                         </a>.
                         Desarrollada por
-                        <a href="#">
+                        <a 
+                            href="https://juarezdigimark.com"
+                            target="_blank"
+                        >
                             Juarezdigimark
                         </a>
                     </p>

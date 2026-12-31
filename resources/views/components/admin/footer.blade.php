@@ -2,7 +2,11 @@
   <div class="float-end d-none d-sm-inline">
     <strong>
     Desarrollado por:
-    <a href="#" class="text-decoration-none">
+    <a 
+      href="https://juarezdigimark.com"
+      target="_blank" 
+      class="text-decoration-none"
+    >
       Juarezdigimark
     </a>
   </strong>

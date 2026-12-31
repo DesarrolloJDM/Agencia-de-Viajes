@@ -1,5 +1,11 @@
 @extends('layouts.public')
+    @php
+        $textoSeo = \Illuminate\Support\Str::squish((string) $offer->description);
+        $descripcionSeo = \Illuminate\Support\Str::limit($textoSeo, 155, '…');
+    @endphp
 
+    @section('seo_title', $offer->title . ' | Viaja Tus Sueños')
+    @section('seo_description', $descripcionSeo ?: 'Consulta los detalles y la vigencia de esta oferta de viaje.')
 @section('content')
     <section class="container py-5">
         <a href="{{ route('home') }}" class="d-inline-block mb-4">

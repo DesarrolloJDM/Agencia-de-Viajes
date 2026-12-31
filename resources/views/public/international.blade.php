@@ -1,5 +1,6 @@
 @extends('layouts.public')
-
+    @section('seo_title', 'Viajes y paquetes internacionales | Viaja Tus Sueños')
+    @section('seo_description', 'Explora opciones de viaje al extranjero y encuentra paquetes para tus próximas vacaciones.')
 @section('content')
     <x-public.breadcumb title="internacionales" />
 

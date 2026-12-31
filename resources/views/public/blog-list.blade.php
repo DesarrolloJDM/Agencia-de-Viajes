@@ -1,5 +1,6 @@
 @extends('layouts.public')
-
+    @section('seo_title', 'Guías y consejos de viaje | Viaja Tus Sueños')
+    @section('seo_description', 'Encuentra guías de destinos, recomendaciones y consejos prácticos para preparar tu próximo viaje por México o el extranjero.')
 @section('content')
     <x-public.breadcumb 
       title="artículos" 

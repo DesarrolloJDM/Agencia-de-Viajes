@@ -1,5 +1,6 @@
 @extends('layouts.public')
-
+  @section('seo_title', 'Viajes y paquetes nacionales | Viaja Tus Sueños')
+  @section('seo_description', '	Explora paquetes para viajar por México, desde escapadas de fin de semana hasta vacaciones en familia.')
 @section('content')
 
   <x-public.breadcumb 
